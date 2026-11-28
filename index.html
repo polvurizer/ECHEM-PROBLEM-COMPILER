@@ -1,0 +1,1138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECE 1A | Batch 2026-2027</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: white;
+    background: linear-gradient(135deg, #07152f, #1642a5, #087ea4);
+    transition: background 0.7s, color 0.7s;
+}
+
+body.light {
+    background: linear-gradient(135deg, #dceeff, #86baff, #a2f0ff);
+    color: #102448;
+}
+
+/* PARTICLES */
+
+#particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.particle {
+    position: absolute;
+    background: #76f0ff;
+    border-radius: 50%;
+    opacity: 0.5;
+    animation: float 10s infinite linear;
+    box-shadow: 0 0 12px #76f0ff;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(110vh) translateX(0);
+        opacity: 0;
+    }
+    20% {
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(-10vh) translateX(100px);
+        opacity: 0;
+    }
+}
+
+/* NAVIGATION */
+
+nav {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 5;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #73eaff;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.nav-btn {
+    border: 1px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.08);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 30px;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+}
+
+body.light .nav-btn {
+    color: #102448;
+}
+
+.nav-btn:hover {
+    transform: translateY(-3px);
+    background: rgba(100,220,255,0.2);
+}
+
+/* HERO */
+
+.hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    padding: 120px 20px 70px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.badge {
+    display: inline-block;
+    padding: 9px 20px;
+    border: 1px solid rgba(100,230,255,0.4);
+    border-radius: 50px;
+    color: #82efff;
+    background: rgba(100,230,255,0.08);
+    margin-bottom: 25px;
+    animation: fadeUp 1s ease;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+h1 {
+    font-size: clamp(30px, 5vw, 65px);
+    font-weight: 900;
+    letter-spacing: 4px;
+    line-height: 1.3;
+    animation: fadeUp 1s ease;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, #56eaff, #a5c8ff, #64fff1);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    background-size: 200%;
+    animation: gradientMove 4s infinite linear;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0%; }
+    100% { background-position: 200%; }
+}
+
+.subtitle {
+    margin-top: 20px;
+    font-size: 17px;
+    color: #c6eaff;
+    max-width: 600px;
+    line-height: 1.7;
+    animation: fadeUp 1.3s ease;
+}
+
+body.light .subtitle {
+    color: #16365e;
+}
+
+/* BUTTONS */
+
+.buttons {
+    margin-top: 35px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.main-btn {
+    padding: 15px 28px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    transition: 0.35s;
+}
+
+.primary {
+    background: linear-gradient(90deg, #45dfff, #71a9ff);
+    color: #09244a;
+    box-shadow: 0 0 25px rgba(70,220,255,0.25);
+}
+
+.secondary {
+    color: white;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.3);
+    backdrop-filter: blur(10px);
+}
+
+body.light .secondary {
+    color: #102448;
+}
+
+.main-btn:hover {
+    transform: translateY(-5px) scale(1.04);
+    box-shadow: 0 0 30px rgba(70,220,255,0.5);
+}
+
+.main-btn:active {
+    transform: scale(0.95);
+}
+
+/* MEMBERS */
+
+.members {
+    margin-top: 65px;
+    animation: fadeUp 1.5s ease;
+}
+
+.members h2 {
+    font-size: 17px;
+    letter-spacing: 3px;
+    color: #8beaff;
+    margin-bottom: 20px;
+}
+
+body.light .members h2 {
+    color: #164d91;
+}
+
+.member-container {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    max-width: 700px;
+}
+
+.member {
+    padding: 12px 20px;
+    border-radius: 15px;
+    border: 1px solid rgba(120,230,255,0.25);
+    background: rgba(255,255,255,0.07);
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.member:hover {
+    transform: translateY(-6px);
+    border-color: #70edff;
+    box-shadow: 0 0 20px rgba(90,230,255,0.2);
+}
+
+/* QUOTE */
+
+.quote-box {
+    margin-top: 45px;
+    max-width: 600px;
+    min-height: 55px;
+    font-size: 16px;
+    font-style: italic;
+    color: #a9eaff;
+    transition: 0.3s;
+}
+
+body.light .quote-box {
+    color: #194e82;
+}
+
+/* EXTRA SECTION */
+
+.extra-section {
+    position: relative;
+    z-index: 1;
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.extra-section h2 {
+    font-size: 35px;
+    margin-bottom: 15px;
+    color: #75eaff;
+}
+
+body.light .extra-section h2 {
+    color: #164d91;
+}
+
+.extra-section p {
+    opacity: 0.8;
+    margin-bottom: 35px;
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.card {
+    width: 250px;
+    padding: 30px 20px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(120,230,255,0.2);
+    backdrop-filter: blur(10px);
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    background: rgba(100,200,255,0.12);
+    box-shadow: 0 0 30px rgba(100,220,255,0.15);
+}
+
+.card-icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    margin-bottom: 12px;
+    color: #76eaff;
+}
+
+body.light .card h3 {
+    color: #164d91;
+}
+
+.card p {
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+/* FOOTER */
+
+footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 30px 20px;
+    opacity: 0.7;
+    font-size: 13px;
+}
+
+/* ANIMATION */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =================================
+   MOTIVATION ENVELOPE
+================================= */
+
+.envelope-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 8, 25, 0.82);
+    backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.4s;
+    padding: 20px;
+}
+
+.envelope-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.envelope-container {
+    width: 100%;
+    max-width: 440px;
+    text-align: center;
+    position: relative;
+}
+
+.envelope-title {
+    color: #80edff;
+    font-size: 22px;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+}
+
+.envelope-subtitle {
+    color: #b9dcff;
+    font-size: 14px;
+    margin-bottom: 35px;
+}
+
+/* ENVELOPE */
+
+.envelope {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    margin: 0 auto;
+    cursor: pointer;
+    perspective: 1000px;
+    transition: transform 0.3s;
+}
+
+.envelope:hover {
+    transform: translateY(-8px);
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #2359a5;
+    border-radius: 8px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+}
+
+.envelope-pocket {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background: #4d8ee8;
+    clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+    border-radius: 0 0 8px 8px;
+    z-index: 4;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: #76c8ff;
+    clip-path: polygon(0 0, 100% 0, 50% 62%);
+    transform-origin: top;
+    transition: transform 0.7s ease;
+    z-index: 5;
+}
+
+.envelope-heart {
+    position: absolute;
+    top: 82px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 6;
+    font-size: 35px;
+    transition: 0.4s;
+}
+
+/* LETTER */
+
+.letter {
+    position: absolute;
+    width: 88%;
+    left: 6%;
+    height: 175px;
+    top: 12px;
+    background: #f4fbff;
+    color: #16365e;
+    border-radius: 8px;
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    transition: transform 0.8s cubic-bezier(.2,.8,.2,1);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.letter-small {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #3979b9;
+    margin-bottom: 12px;
+}
+
+.letter-quote {
+    font-size: 17px;
+    font-weight: bold;
+    line-height: 1.5;
+    transition: opacity 0.25s;
+}
+
+.letter-author {
+    font-size: 12px;
+    margin-top: 12px;
+    color: #5980a8;
+}
+
+/* OPEN ENVELOPE */
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.open .envelope-heart {
+    opacity: 0;
+    transform: translateX(-50%) scale(0);
+}
+
+.envelope.open .letter {
+    transform: translateY(-125px);
+    transition-delay: 0.35s;
+    z-index: 7;
+}
+
+.envelope.open .envelope-pocket {
+    z-index: 4;
+}
+
+.envelope.open .envelope-back {
+    z-index: 1;
+}
+
+/* CONTROLS */
+
+.envelope-controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 65px;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: 0.4s;
+}
+
+.envelope-overlay.opened .envelope-controls {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.8s;
+}
+
+.envelope-control {
+    border: none;
+    border-radius: 30px;
+    padding: 12px 22px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.next-message {
+    background: linear-gradient(90deg, #45dfff, #71a9ff);
+    color: #09244a;
+}
+
+.close-message {
+    background: rgba(255,255,255,0.1);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+.envelope-control:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px rgba(100,220,255,0.3);
+}
+
+/* TAP TEXT */
+
+.tap-text {
+    color: #bceaff;
+    font-size: 13px;
+    margin-top: 25px;
+    animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+/* CLOSE BUTTON */
+
+.modal-x {
+    position: absolute;
+    right: 5px;
+    top: -35px;
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    nav {
+        padding: 18px 5%;
+    }
+
+    .logo {
+        font-size: 14px;
+    }
+
+    .nav-btn {
+        padding: 8px 11px;
+        font-size: 12px;
+    }
+
+    h1 {
+        letter-spacing: 2px;
+    }
+
+    .subtitle {
+        font-size: 14px;
+    }
+
+    .member {
+        padding: 10px 14px;
+        font-size: 13px;
+    }
+
+    .card {
+        width: 90%;
+        max-width: 330px;
+    }
+
+    .envelope {
+        width: 270px;
+        height: 180px;
+    }
+
+    .letter {
+        height: 155px;
+    }
+
+    .envelope.open .letter {
+        transform: translateY(-110px);
+    }
+
+    .letter-quote {
+        font-size: 15px;
+    }
+
+    .envelope-controls {
+        margin-top: 60px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<nav>
+    <div class="logo">⚡ ECE 1A</div>
+
+    <div class="nav-buttons">
+        <button class="nav-btn" onclick="changeTheme()">🎨 Theme</button>
+        <button class="nav-btn" onclick="openEnvelope()">✉️ Inspire</button>
+    </div>
+</nav>
+
+<section class="hero">
+
+    <div class="badge">
+        ELECTRONICS ENGINEERING STUDENTS
+    </div>
+
+    <h1>
+        <span class="gradient-text">ECE 1A BATCH</span><br>
+        <span class="gradient-text">2026–2027</span><br>
+        WILL DOMINATE THIS FIELD!
+    </h1>
+
+    <p class="subtitle">
+        Six minds. One batch. Countless possibilities.
+        The future of engineering starts here.
+    </p>
+
+    <div class="buttons">
+
+        <button class="main-btn primary" onclick="explore()">
+            ⚡ EXPLORE OUR BATCH
+        </button>
+
+        <button class="main-btn secondary" onclick="openEnvelope()">
+            💌 MOTIVATE US
+        </button>
+
+    </div>
+
+    <div class="members">
+
+        <h2>OUR MEMBERS</h2>
+
+        <div class="member-container">
+
+            <div class="member" onclick="memberClick('Cabucos')">
+                Cabucos
+            </div>
+
+            <div class="member" onclick="memberClick('Laguardia')">
+                Laguardia
+            </div>
+
+            <div class="member" onclick="memberClick('Briobo')">
+                Briobo
+            </div>
+
+            <div class="member" onclick="memberClick('Flores')">
+                Flores
+            </div>
+
+            <div class="member" onclick="memberClick('Javil')">
+                Javil
+            </div>
+
+            <div class="member" onclick="memberClick('Moreno')">
+                Moreno
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="quote-box" id="quote">
+        "Great engineers are not born. They are built through curiosity, dedication, and hard work."
+    </div>
+
+</section>
+
+<section class="extra-section" id="explore">
+
+    <h2>THE ECE 1A JOURNEY</h2>
+
+    <p>More than classmates. Future engineers.</p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="card-icon">📡</div>
+            <h3>Innovation</h3>
+            <p>
+                We explore technology, solve problems,
+                and turn ideas into reality.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">⚡</div>
+            <h3>Engineering</h3>
+            <p>
+                Every challenge is an opportunity
+                to learn, improve, and grow.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🤝</div>
+            <h3>Teamwork</h3>
+            <p>
+                Six individuals working together
+                toward one unforgettable future.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>ECE 1A • BATCH 2026–2027</p>
+    <p style="margin-top:8px;">Built with ambition ⚡</p>
+</footer>
+
+
+<!-- =================================
+     MOTIVATIONAL ENVELOPE MODAL
+================================= -->
+
+<div class="envelope-overlay" id="envelopeOverlay">
+
+    <div class="envelope-container">
+
+        <button class="modal-x" onclick="closeEnvelope()">✕</button>
+
+        <h2 class="envelope-title">A MESSAGE FOR YOU 💙</h2>
+
+        <p class="envelope-subtitle">
+            You deserve a little reminder today.
+        </p>
+
+        <div class="envelope" id="envelope" onclick="openLetter()">
+
+            <div class="envelope-back"></div>
+
+            <div class="letter">
+
+                <div class="letter-small">
+                    ECE 1A • MESSAGE
+                </div>
+
+                <div class="letter-quote" id="letterQuote">
+                    Your journey is just beginning.
+                </div>
+
+                <div class="letter-author">
+                    — ECE 1A 💙
+                </div>
+
+            </div>
+
+            <div class="envelope-flap"></div>
+
+            <div class="envelope-pocket"></div>
+
+            <div class="envelope-heart">💙</div>
+
+        </div>
+
+        <p class="tap-text" id="tapText">
+            ✨ Tap the envelope to open your message ✨
+        </p>
+
+        <div class="envelope-controls">
+
+            <button class="envelope-control next-message"
+                    onclick="newMessage()">
+                🔄 Another Message
+            </button>
+
+            <button class="envelope-control close-message"
+                    onclick="closeEnvelope()">
+                ✖ Close
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* PARTICLES */
+
+const particles = document.getElementById("particles");
+
+for (let i = 0; i < 45; i++) {
+
+    const particle = document.createElement("div");
+
+    particle.classList.add("particle");
+
+    particle.style.left = Math.random() * 100 + "%";
+    particle.style.animationDuration = (5 + Math.random() * 10) + "s";
+    particle.style.animationDelay = Math.random() * 8 + "s";
+    particle.style.width = (2 + Math.random() * 5) + "px";
+    particle.style.height = particle.style.width;
+
+    particles.appendChild(particle);
+}
+
+
+/* THEME SWITCH */
+
+function changeTheme() {
+
+    document.body.classList.toggle("light");
+
+    const isLight = document.body.classList.contains("light");
+
+    alert(isLight ? "☀️ Light mode activated!" : "🌙 Dark mode activated!");
+}
+
+
+/* MOTIVATIONAL QUOTES */
+
+const quotes = [
+
+    "Success is built one problem solved at a time.",
+
+    "Dream big. Study hard. Build the future.",
+
+    "The difficult roads lead to the greatest destinations.",
+
+    "We are not just students. We are future engineers.",
+
+    "Electricity powers the world. Our ambition powers our future.",
+
+    "One batch. One goal. Unlimited potential.",
+
+    "Never stop learning, never stop building.",
+
+    "Today we study. Tomorrow we engineer the future.",
+
+    "Your struggles today are building your strength for tomorrow.",
+
+    "You don't need to be perfect. You just need to keep improving.",
+
+    "Every circuit starts with an idea. Every great engineer starts with a dream.",
+
+    "The best way to predict your future is to build it.",
+
+    "Small progress is still progress. Keep going.",
+
+    "Don't let difficult subjects convince you that you're incapable.",
+
+    "You belong in this field. Keep learning and keep growing.",
+
+    "Great things take time. Trust your process.",
+
+    "Be curious. Be brave. Be the engineer you dreamed of becoming.",
+
+    "Failure is not the end of your journey. It's part of your learning.",
+
+    "Your future self will thank you for not giving up today.",
+
+    "Keep showing up. Your hard work will eventually speak for itself.",
+
+    "You can do difficult things, one step at a time.",
+
+    "Behind every successful engineer is a student who refused to quit.",
+
+    "Learn it. Build it. Improve it. Repeat.",
+
+    "Your potential is greater than your doubts.",
+
+    "Six minds, one dream, and a future full of possibilities.",
+
+    "The world needs the ideas you haven't created yet.",
+
+    "Stay focused. Stay humble. Keep moving forward.",
+
+    "One day, the things you're struggling with today will become your strengths.",
+
+    "Work hard in silence. Let your achievements make the noise.",
+
+    "Engineering is not about knowing everything. It's about never stopping to learn."
+
+];
+
+let previousQuoteIndex = -1;
+
+
+/* GET A RANDOM QUOTE WITHOUT REPEATING */
+
+function getRandomQuote() {
+
+    let randomIndex;
+
+    do {
+        randomIndex = Math.floor(Math.random() * quotes.length);
+    }
+    while (randomIndex === previousQuoteIndex);
+
+    previousQuoteIndex = randomIndex;
+
+    return quotes[randomIndex];
+}
+
+
+/* OPEN THE MOTIVATION MODAL */
+
+function openEnvelope() {
+
+    const overlay = document.getElementById("envelopeOverlay");
+
+    overlay.classList.add("show");
+
+    // Reset envelope when opening
+    document.getElementById("envelope").classList.remove("open");
+    overlay.classList.remove("opened");
+
+    document.getElementById("tapText").style.display = "block";
+
+    // Prepare a new quote
+    document.getElementById("letterQuote").textContent = getRandomQuote();
+
+}
+
+
+/* OPEN THE LETTER */
+
+function openLetter() {
+
+    const envelope = document.getElementById("envelope");
+    const overlay = document.getElementById("envelopeOverlay");
+
+    if (envelope.classList.contains("open")) {
+        return;
+    }
+
+    envelope.classList.add("open");
+    overlay.classList.add("opened");
+
+    document.getElementById("tapText").textContent =
+        "💙 A little reminder to keep going.";
+
+}
+
+
+/* GET ANOTHER MESSAGE */
+
+function newMessage() {
+
+    const envelope = document.getElementById("envelope");
+
+    const quoteElement = document.getElementById("letterQuote");
+
+    // If envelope is closed, open it first
+    if (!envelope.classList.contains("open")) {
+        openLetter();
+    }
+
+    // Fade out old quote
+    quoteElement.style.opacity = "0";
+
+    setTimeout(() => {
+
+        quoteElement.textContent = getRandomQuote();
+
+        quoteElement.style.opacity = "1";
+
+    }, 250);
+
+}
+
+
+/* CLOSE MODAL */
+
+function closeEnvelope() {
+
+    const overlay = document.getElementById("envelopeOverlay");
+    const envelope = document.getElementById("envelope");
+
+    envelope.classList.remove("open");
+    overlay.classList.remove("opened");
+    overlay.classList.remove("show");
+
+}
+
+
+/* CLOSE WHEN CLICKING OUTSIDE */
+
+document.getElementById("envelopeOverlay").addEventListener("click", function(e) {
+
+    if (e.target === this) {
+        closeEnvelope();
+    }
+
+});
+
+
+/* ESCAPE KEY */
+
+document.addEventListener("keydown", function(e) {
+
+    if (e.key === "Escape") {
+        closeEnvelope();
+    }
+
+});
+
+
+/* MEMBER INTERACTION */
+
+function memberClick(name) {
+
+    const descriptions = {
+
+        "Cabucos": "⚡ Fierce, determined, and ready to dominate the engineering field!",
+
+        "Laguardia": "🧠 A mind full of ideas and potential!",
+
+        "Briobo": "🔥 Strong determination and a spirit that never gives up!",
+
+        "Flores": "💡 Creative, curious, and always ready to learn!",
+
+        "Javil": "🚀 A future engineer with big dreams!",
+
+        "Moreno": "🤝 A valuable part of the team and the journey!"
+
+    };
+
+    alert(name + "\n\n" + (descriptions[name] || "ECE 1A Future Engineer!"));
+
+}
+
+
+/* EXPLORE BUTTON */
+
+function explore() {
+
+    document.getElementById("explore").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+
+/* BUTTON FEEDBACK */
+
+document.querySelectorAll("button").forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        this.style.transform = "scale(0.95)";
+
+        setTimeout(() => {
+            this.style.transform = "";
+        }, 150);
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
