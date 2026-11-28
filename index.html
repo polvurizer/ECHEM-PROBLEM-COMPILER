@@ -1,10 +1,12 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ECE 1A | Batch 2026-2027</title>
+
+<title>ECE 1A | The Engineering Collective</title>
+
+<meta name="description" content="ECE 1A Batch 2026-2027 — Connected by Curiosity. Driven by Innovation.">
 
 <style>
 * {
@@ -55,9 +57,11 @@ body.light {
         transform: translateY(110vh) translateX(0);
         opacity: 0;
     }
+
     20% {
         opacity: 0.7;
     }
+
     100% {
         transform: translateY(-10vh) translateX(100px);
         opacity: 0;
@@ -78,10 +82,20 @@ nav {
 }
 
 .logo {
-    font-size: 20px;
+    font-size: 18px;
     font-weight: bold;
     letter-spacing: 2px;
     color: #73eaff;
+}
+
+.logo span {
+    color: white;
+    opacity: 0.8;
+    font-weight: normal;
+}
+
+body.light .logo span {
+    color: #102448;
 }
 
 .nav-buttons {
@@ -154,8 +168,13 @@ h1 {
 }
 
 @keyframes gradientMove {
-    0% { background-position: 0%; }
-    100% { background-position: 200%; }
+    0% {
+        background-position: 0%;
+    }
+
+    100% {
+        background-position: 200%;
+    }
 }
 
 .subtitle {
@@ -167,8 +186,17 @@ h1 {
     animation: fadeUp 1.3s ease;
 }
 
+.subtitle strong {
+    color: #ffffff;
+    font-weight: bold;
+}
+
 body.light .subtitle {
     color: #16365e;
+}
+
+body.light .subtitle strong {
+    color: #0c2850;
 }
 
 /* BUTTONS */
@@ -359,6 +387,7 @@ footer {
         opacity: 0;
         transform: translateY(30px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -587,8 +616,13 @@ footer {
 }
 
 @keyframes pulse {
-    0%, 100% { opacity: 0.5; }
-    50% { opacity: 1; }
+    0%, 100% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 1;
+    }
 }
 
 /* CLOSE BUTTON */
@@ -613,7 +647,7 @@ footer {
     }
 
     .logo {
-        font-size: 14px;
+        font-size: 13px;
     }
 
     .nav-btn {
@@ -660,6 +694,7 @@ footer {
         margin-top: 60px;
     }
 }
+
 </style>
 </head>
 
@@ -667,30 +702,45 @@ footer {
 
 <div id="particles"></div>
 
+<!-- NAVIGATION -->
+
 <nav>
-    <div class="logo">⚡ ECE 1A</div>
+
+    <div class="logo">
+        ⚡ ECE 1A <span>| THE ENGINEERING COLLECTIVE</span>
+    </div>
 
     <div class="nav-buttons">
-        <button class="nav-btn" onclick="changeTheme()">🎨 Theme</button>
-        <button class="nav-btn" onclick="openEnvelope()">✉️ Inspire</button>
+
+        <button class="nav-btn" onclick="changeTheme()">
+            🎨 Theme
+        </button>
+
+        <button class="nav-btn" onclick="openEnvelope()">
+            ✉️ Inspire
+        </button>
+
     </div>
+
 </nav>
+
+
+<!-- HERO SECTION -->
 
 <section class="hero">
 
     <div class="badge">
-        ELECTRONICS ENGINEERING STUDENTS
+        ELECTRONICS ENGINEERING • BATCH 2026–2027
     </div>
 
     <h1>
-        <span class="gradient-text">ECE 1A BATCH</span><br>
-        <span class="gradient-text">2026–2027</span><br>
-        WILL DOMINATE THIS FIELD!
+        <span class="gradient-text">THE ENGINEERING</span><br>
+        <span class="gradient-text">COLLECTIVE</span>
     </h1>
 
     <p class="subtitle">
-        Six minds. One batch. Countless possibilities.
-        The future of engineering starts here.
+        <strong>ECE 1A</strong><br>
+        Connected by Curiosity. Driven by Innovation.
     </p>
 
     <div class="buttons">
@@ -705,9 +755,12 @@ footer {
 
     </div>
 
+
+    <!-- MEMBERS -->
+
     <div class="members">
 
-        <h2>OUR MEMBERS</h2>
+        <h2>MEET THE COLLECTIVE</h2>
 
         <div class="member-container">
 
@@ -739,59 +792,97 @@ footer {
 
     </div>
 
+
+    <!-- QUOTE -->
+
     <div class="quote-box" id="quote">
+
         "Great engineers are not born. They are built through curiosity, dedication, and hard work."
+
     </div>
 
 </section>
 
+
+<!-- JOURNEY SECTION -->
+
 <section class="extra-section" id="explore">
 
-    <h2>THE ECE 1A JOURNEY</h2>
+    <h2>OUR ENGINEERING JOURNEY</h2>
 
-    <p>More than classmates. Future engineers.</p>
+    <p>
+        More than classmates. Future engineers.
+    </p>
 
     <div class="cards">
 
         <div class="card">
+
             <div class="card-icon">📡</div>
+
             <h3>Innovation</h3>
+
             <p>
                 We explore technology, solve problems,
                 and turn ideas into reality.
             </p>
+
         </div>
 
+
         <div class="card">
+
             <div class="card-icon">⚡</div>
+
             <h3>Engineering</h3>
+
             <p>
                 Every challenge is an opportunity
                 to learn, improve, and grow.
             </p>
+
         </div>
 
+
         <div class="card">
+
             <div class="card-icon">🤝</div>
+
             <h3>Teamwork</h3>
+
             <p>
                 Six individuals working together
                 toward one unforgettable future.
             </p>
+
         </div>
 
     </div>
 
 </section>
 
+
+<!-- FOOTER -->
+
 <footer>
-    <p>ECE 1A • BATCH 2026–2027</p>
-    <p style="margin-top:8px;">Built with ambition ⚡</p>
+
+    <p>
+        THE ENGINEERING COLLECTIVE
+    </p>
+
+    <p style="margin-top:8px;">
+        ECE 1A • BATCH 2026–2027
+    </p>
+
+    <p style="margin-top:8px;">
+        Connected by Curiosity. Driven by Innovation. ⚡
+    </p>
+
 </footer>
 
 
 <!-- =================================
-     MOTIVATIONAL ENVELOPE MODAL
+     MOTIVATIONAL ENVELOPE
 ================================= -->
 
 <div class="envelope-overlay" id="envelopeOverlay">
@@ -800,11 +891,14 @@ footer {
 
         <button class="modal-x" onclick="closeEnvelope()">✕</button>
 
-        <h2 class="envelope-title">A MESSAGE FOR YOU 💙</h2>
+        <h2 class="envelope-title">
+            A MESSAGE FOR YOU 💙
+        </h2>
 
         <p class="envelope-subtitle">
             You deserve a little reminder today.
         </p>
+
 
         <div class="envelope" id="envelope" onclick="openLetter()">
 
@@ -821,7 +915,7 @@ footer {
                 </div>
 
                 <div class="letter-author">
-                    — ECE 1A 💙
+                    — THE ENGINEERING COLLECTIVE 💙
                 </div>
 
             </div>
@@ -834,20 +928,26 @@ footer {
 
         </div>
 
+
         <p class="tap-text" id="tapText">
             ✨ Tap the envelope to open your message ✨
         </p>
+
 
         <div class="envelope-controls">
 
             <button class="envelope-control next-message"
                     onclick="newMessage()">
+
                 🔄 Another Message
+
             </button>
 
             <button class="envelope-control close-message"
                     onclick="closeEnvelope()">
+
                 ✖ Close
+
             </button>
 
         </div>
@@ -859,7 +959,9 @@ footer {
 
 <script>
 
-/* PARTICLES */
+/* =================================
+   PARTICLES
+================================= */
 
 const particles = document.getElementById("particles");
 
@@ -870,16 +972,26 @@ for (let i = 0; i < 45; i++) {
     particle.classList.add("particle");
 
     particle.style.left = Math.random() * 100 + "%";
-    particle.style.animationDuration = (5 + Math.random() * 10) + "s";
-    particle.style.animationDelay = Math.random() * 8 + "s";
-    particle.style.width = (2 + Math.random() * 5) + "px";
+
+    particle.style.animationDuration =
+        (5 + Math.random() * 10) + "s";
+
+    particle.style.animationDelay =
+        Math.random() * 8 + "s";
+
+    particle.style.width =
+        (2 + Math.random() * 5) + "px";
+
     particle.style.height = particle.style.width;
 
     particles.appendChild(particle);
+
 }
 
 
-/* THEME SWITCH */
+/* =================================
+   THEME SWITCH
+================================= */
 
 function changeTheme() {
 
@@ -887,11 +999,18 @@ function changeTheme() {
 
     const isLight = document.body.classList.contains("light");
 
-    alert(isLight ? "☀️ Light mode activated!" : "🌙 Dark mode activated!");
+    alert(
+        isLight
+        ? "☀️ Light mode activated!"
+        : "🌙 Dark mode activated!"
+    );
+
 }
 
 
-/* MOTIVATIONAL QUOTES */
+/* =================================
+   MOTIVATIONAL QUOTES
+================================= */
 
 const quotes = [
 
@@ -960,24 +1079,30 @@ const quotes = [
 let previousQuoteIndex = -1;
 
 
-/* GET A RANDOM QUOTE WITHOUT REPEATING */
+/* RANDOM QUOTE */
 
 function getRandomQuote() {
 
     let randomIndex;
 
     do {
+
         randomIndex = Math.floor(Math.random() * quotes.length);
+
     }
+
     while (randomIndex === previousQuoteIndex);
 
     previousQuoteIndex = randomIndex;
 
     return quotes[randomIndex];
+
 }
 
 
-/* OPEN THE MOTIVATION MODAL */
+/* =================================
+   OPEN ENVELOPE MODAL
+================================= */
 
 function openEnvelope() {
 
@@ -985,23 +1110,28 @@ function openEnvelope() {
 
     overlay.classList.add("show");
 
-    // Reset envelope when opening
-    document.getElementById("envelope").classList.remove("open");
+    document.getElementById("envelope")
+        .classList.remove("open");
+
     overlay.classList.remove("opened");
 
     document.getElementById("tapText").style.display = "block";
 
-    // Prepare a new quote
-    document.getElementById("letterQuote").textContent = getRandomQuote();
+    document.getElementById("tapText").textContent =
+        "✨ Tap the envelope to open your message ✨";
+
+    document.getElementById("letterQuote").textContent =
+        getRandomQuote();
 
 }
 
 
-/* OPEN THE LETTER */
+/* OPEN LETTER */
 
 function openLetter() {
 
     const envelope = document.getElementById("envelope");
+
     const overlay = document.getElementById("envelopeOverlay");
 
     if (envelope.classList.contains("open")) {
@@ -1009,6 +1139,7 @@ function openLetter() {
     }
 
     envelope.classList.add("open");
+
     overlay.classList.add("opened");
 
     document.getElementById("tapText").textContent =
@@ -1017,7 +1148,9 @@ function openLetter() {
 }
 
 
-/* GET ANOTHER MESSAGE */
+/* =================================
+   ANOTHER MESSAGE
+================================= */
 
 function newMessage() {
 
@@ -1025,12 +1158,12 @@ function newMessage() {
 
     const quoteElement = document.getElementById("letterQuote");
 
-    // If envelope is closed, open it first
     if (!envelope.classList.contains("open")) {
+
         openLetter();
+
     }
 
-    // Fade out old quote
     quoteElement.style.opacity = "0";
 
     setTimeout(() => {
@@ -1044,26 +1177,34 @@ function newMessage() {
 }
 
 
-/* CLOSE MODAL */
+/* =================================
+   CLOSE MODAL
+================================= */
 
 function closeEnvelope() {
 
     const overlay = document.getElementById("envelopeOverlay");
+
     const envelope = document.getElementById("envelope");
 
     envelope.classList.remove("open");
+
     overlay.classList.remove("opened");
+
     overlay.classList.remove("show");
 
 }
 
 
-/* CLOSE WHEN CLICKING OUTSIDE */
+/* CLICK OUTSIDE */
 
-document.getElementById("envelopeOverlay").addEventListener("click", function(e) {
+document.getElementById("envelopeOverlay")
+.addEventListener("click", function(e) {
 
     if (e.target === this) {
+
         closeEnvelope();
+
     }
 
 });
@@ -1074,49 +1215,68 @@ document.getElementById("envelopeOverlay").addEventListener("click", function(e)
 document.addEventListener("keydown", function(e) {
 
     if (e.key === "Escape") {
+
         closeEnvelope();
+
     }
 
 });
 
 
-/* MEMBER INTERACTION */
+/* =================================
+   MEMBER INTERACTION
+================================= */
 
 function memberClick(name) {
 
     const descriptions = {
 
-        "Cabucos": "⚡ Fierce, determined, and ready to dominate the engineering field!",
+        "Cabucos":
+        "⚡ Fierce, determined, and ready to dominate the engineering field!",
 
-        "Laguardia": "🧠 A mind full of ideas and potential!",
+        "Laguardia":
+        "🧠 A mind full of ideas and potential!",
 
-        "Briobo": "🔥 Strong determination and a spirit that never gives up!",
+        "Briobo":
+        "🔥 Strong determination and a spirit that never gives up!",
 
-        "Flores": "💡 Creative, curious, and always ready to learn!",
+        "Flores":
+        "💡 Creative, curious, and always ready to learn!",
 
-        "Javil": "🚀 A future engineer with big dreams!",
+        "Javil":
+        "🚀 A future engineer with big dreams!",
 
-        "Moreno": "🤝 A valuable part of the team and the journey!"
+        "Moreno":
+        "🤝 A valuable part of the team and the journey!"
 
     };
 
-    alert(name + "\n\n" + (descriptions[name] || "ECE 1A Future Engineer!"));
+    alert(
+        name + "\n\n" +
+        (descriptions[name] || "ECE 1A Future Engineer!")
+    );
 
 }
 
 
-/* EXPLORE BUTTON */
+/* =================================
+   EXPLORE BUTTON
+================================= */
 
 function explore() {
 
     document.getElementById("explore").scrollIntoView({
+
         behavior: "smooth"
+
     });
 
 }
 
 
-/* BUTTON FEEDBACK */
+/* =================================
+   BUTTON CLICK FEEDBACK
+================================= */
 
 document.querySelectorAll("button").forEach(button => {
 
@@ -1125,7 +1285,9 @@ document.querySelectorAll("button").forEach(button => {
         this.style.transform = "scale(0.95)";
 
         setTimeout(() => {
+
             this.style.transform = "";
+
         }, 150);
 
     });
