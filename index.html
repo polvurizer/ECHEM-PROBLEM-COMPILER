@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,7 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>ECE 1A | The Engineering Collective</title>
-
 <meta name="description" content="ECE 1A Batch 2026-2027 — Connected by Curiosity. Driven by Innovation.">
 
 <style>
@@ -15,9 +15,7 @@
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
     font-family: Arial, Helvetica, sans-serif;
@@ -57,11 +55,7 @@ body.light {
         transform: translateY(110vh) translateX(0);
         opacity: 0;
     }
-
-    20% {
-        opacity: 0.7;
-    }
-
+    20% { opacity: 0.7; }
     100% {
         transform: translateY(-10vh) translateX(100px);
         opacity: 0;
@@ -94,9 +88,7 @@ nav {
     font-weight: normal;
 }
 
-body.light .logo span {
-    color: #102448;
-}
+body.light .logo span { color: #102448; }
 
 .nav-buttons {
     display: flex;
@@ -114,9 +106,7 @@ body.light .logo span {
     transition: 0.3s;
 }
 
-body.light .nav-btn {
-    color: #102448;
-}
+body.light .nav-btn { color: #102448; }
 
 .nav-btn:hover {
     transform: translateY(-3px);
@@ -168,13 +158,8 @@ h1 {
 }
 
 @keyframes gradientMove {
-    0% {
-        background-position: 0%;
-    }
-
-    100% {
-        background-position: 200%;
-    }
+    0% { background-position: 0%; }
+    100% { background-position: 200%; }
 }
 
 .subtitle {
@@ -191,13 +176,8 @@ h1 {
     font-weight: bold;
 }
 
-body.light .subtitle {
-    color: #16365e;
-}
-
-body.light .subtitle strong {
-    color: #0c2850;
-}
+body.light .subtitle { color: #16365e; }
+body.light .subtitle strong { color: #0c2850; }
 
 /* BUTTONS */
 
@@ -232,18 +212,14 @@ body.light .subtitle strong {
     backdrop-filter: blur(10px);
 }
 
-body.light .secondary {
-    color: #102448;
-}
+body.light .secondary { color: #102448; }
 
 .main-btn:hover {
     transform: translateY(-5px) scale(1.04);
     box-shadow: 0 0 30px rgba(70,220,255,0.5);
 }
 
-.main-btn:active {
-    transform: scale(0.95);
-}
+.main-btn:active { transform: scale(0.95); }
 
 /* MEMBERS */
 
@@ -259,9 +235,7 @@ body.light .secondary {
     margin-bottom: 20px;
 }
 
-body.light .members h2 {
-    color: #164d91;
-}
+body.light .members h2 { color: #164d91; }
 
 .member-container {
     display: flex;
@@ -285,8 +259,6 @@ body.light .members h2 {
     border-color: #70edff;
     box-shadow: 0 0 20px rgba(90,230,255,0.2);
 }
-
-/* CABUCOS PROFILE BUTTON */
 
 .profile-member {
     cursor: pointer;
@@ -314,9 +286,7 @@ body.light .members h2 {
     transition: 0.3s;
 }
 
-body.light .quote-box {
-    color: #194e82;
-}
+body.light .quote-box { color: #194e82; }
 
 /* EXTRA SECTION */
 
@@ -333,9 +303,7 @@ body.light .quote-box {
     color: #75eaff;
 }
 
-body.light .extra-section h2 {
-    color: #164d91;
-}
+body.light .extra-section h2 { color: #164d91; }
 
 .extra-section p {
     opacity: 0.8;
@@ -375,9 +343,7 @@ body.light .extra-section h2 {
     color: #76eaff;
 }
 
-body.light .card h3 {
-    color: #164d91;
-}
+body.light .card h3 { color: #164d91; }
 
 .card p {
     line-height: 1.6;
@@ -402,16 +368,13 @@ footer {
         opacity: 0;
         transform: translateY(30px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-/* =================================
-   MOTIVATION ENVELOPE
-================================= */
+/* MOTIVATION ENVELOPE */
 
 .envelope-overlay {
     position: fixed;
@@ -453,8 +416,6 @@ footer {
     margin-bottom: 35px;
 }
 
-/* ENVELOPE */
-
 .envelope {
     position: relative;
     width: 300px;
@@ -465,9 +426,7 @@ footer {
     transition: transform 0.3s;
 }
 
-.envelope:hover {
-    transform: translateY(-8px);
-}
+.envelope:hover { transform: translateY(-8px); }
 
 .envelope-back {
     position: absolute;
@@ -510,8 +469,6 @@ footer {
     transition: 0.4s;
 }
 
-/* LETTER */
-
 .letter {
     position: absolute;
     width: 88%;
@@ -551,8 +508,6 @@ footer {
     color: #5980a8;
 }
 
-/* OPEN ENVELOPE */
-
 .envelope.open .envelope-flap {
     transform: rotateX(180deg);
     z-index: 1;
@@ -569,15 +524,8 @@ footer {
     z-index: 7;
 }
 
-.envelope.open .envelope-pocket {
-    z-index: 4;
-}
-
-.envelope.open .envelope-back {
-    z-index: 1;
-}
-
-/* ENVELOPE CONTROLS */
+.envelope.open .envelope-pocket { z-index: 4; }
+.envelope.open .envelope-back { z-index: 1; }
 
 .envelope-controls {
     display: flex;
@@ -621,8 +569,6 @@ footer {
     box-shadow: 0 0 20px rgba(100,220,255,0.3);
 }
 
-/* TAP TEXT */
-
 .tap-text {
     color: #bceaff;
     font-size: 13px;
@@ -631,16 +577,9 @@ footer {
 }
 
 @keyframes pulse {
-    0%, 100% {
-        opacity: 0.5;
-    }
-
-    50% {
-        opacity: 1;
-    }
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
 }
-
-/* CLOSE BUTTON */
 
 .modal-x {
     position: absolute;
@@ -653,9 +592,7 @@ footer {
     cursor: pointer;
 }
 
-/* =================================
-   CABUCOS PROFILE MODAL
-================================= */
+/* ALLEN PROFILE MODAL */
 
 .profile-overlay {
     position: fixed;
@@ -781,9 +718,7 @@ body.light .profile-panel {
     gap: 6px;
 }
 
-.profile-field.full {
-    grid-column: 1 / -1;
-}
+.profile-field.full { grid-column: 1 / -1; }
 
 .profile-field label {
     font-size: 11px;
@@ -855,26 +790,18 @@ body.light .profile-panel {
 /* RESPONSIVE */
 
 @media (max-width: 600px) {
-    nav {
-        padding: 18px 5%;
-    }
+    nav { padding: 18px 5%; }
 
-    .logo {
-        font-size: 13px;
-    }
+    .logo { font-size: 13px; }
 
     .nav-btn {
         padding: 8px 11px;
         font-size: 12px;
     }
 
-    h1 {
-        letter-spacing: 2px;
-    }
+    h1 { letter-spacing: 2px; }
 
-    .subtitle {
-        font-size: 14px;
-    }
+    .subtitle { font-size: 14px; }
 
     .member {
         padding: 10px 14px;
@@ -891,37 +818,23 @@ body.light .profile-panel {
         height: 180px;
     }
 
-    .letter {
-        height: 155px;
-    }
+    .letter { height: 155px; }
 
     .envelope.open .letter {
         transform: translateY(-110px);
     }
 
-    .letter-quote {
-        font-size: 15px;
-    }
+    .letter-quote { font-size: 15px; }
 
-    .envelope-controls {
-        margin-top: 60px;
-    }
+    .envelope-controls { margin-top: 60px; }
 
-    .profile-panel {
-        padding: 24px 18px;
-    }
+    .profile-panel { padding: 24px 18px; }
 
-    .profile-fields {
-        grid-template-columns: 1fr;
-    }
+    .profile-fields { grid-template-columns: 1fr; }
 
-    .profile-field.full {
-        grid-column: auto;
-    }
+    .profile-field.full { grid-column: auto; }
 
-    .profile-heading h2 {
-        font-size: 21px;
-    }
+    .profile-heading h2 { font-size: 21px; }
 }
 </style>
 </head>
@@ -933,13 +846,11 @@ body.light .profile-panel {
 <!-- NAVIGATION -->
 
 <nav>
-
     <div class="logo">
         ⚡ ECE 1A <span>| THE ENGINEERING COLLECTIVE</span>
     </div>
 
     <div class="nav-buttons">
-
         <button class="nav-btn" onclick="changeTheme()">
             🎨 Theme
         </button>
@@ -947,9 +858,7 @@ body.light .profile-panel {
         <button class="nav-btn" onclick="openEnvelope()">
             ✉️ Inspire
         </button>
-
     </div>
-
 </nav>
 
 <!-- HERO SECTION -->
@@ -971,7 +880,6 @@ body.light .profile-panel {
     </p>
 
     <div class="buttons">
-
         <button class="main-btn primary" onclick="explore()">
             ⚡ EXPLORE OUR BATCH
         </button>
@@ -979,18 +887,14 @@ body.light .profile-panel {
         <button class="main-btn secondary" onclick="openEnvelope()">
             💌 MOTIVATE US
         </button>
-
     </div>
 
     <!-- MEMBERS -->
 
     <div class="members">
-
         <h2>MEET THE COLLECTIVE</h2>
 
         <div class="member-container">
-
-            <!-- ONLY CABUCOS HAS A PROFILE -->
 
             <div
                 class="member profile-member"
@@ -999,39 +903,22 @@ body.light .profile-panel {
                 tabindex="0"
                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();memberClick()}"
             >
-                Akllen Cris Cabucos
+                Allen Cris Cabucos
             </div>
 
-            <div class="member">
-                Laguardia
-            </div>
-
-            <div class="member">
-                Briobo
-            </div>
-
-            <div class="member">
-                Flores
-            </div>
-
-            <div class="member">
-                Javil
-            </div>
-
-            <div class="member">
-                Moreno
-            </div>
+            <div class="member">Laguardia</div>
+            <div class="member">Briobo</div>
+            <div class="member">Flores</div>
+            <div class="member">Javil</div>
+            <div class="member">Moreno</div>
 
         </div>
-
     </div>
 
     <!-- QUOTE -->
 
     <div class="quote-box" id="quote">
-
         "Great engineers are not born. They are built through curiosity, dedication, and hard work."
-
     </div>
 
 </section>
@@ -1042,76 +929,51 @@ body.light .profile-panel {
 
     <h2>OUR ENGINEERING JOURNEY</h2>
 
-    <p>
-        More than classmates. Future engineers.
-    </p>
+    <p>More than classmates. Future engineers.</p>
 
     <div class="cards">
 
         <div class="card">
-
             <div class="card-icon">📡</div>
-
             <h3>Innovation</h3>
-
             <p>
                 We explore technology, solve problems,
                 and turn ideas into reality.
             </p>
-
         </div>
 
         <div class="card">
-
             <div class="card-icon">⚡</div>
-
             <h3>Engineering</h3>
-
             <p>
                 Every challenge is an opportunity
                 to learn, improve, and grow.
             </p>
-
         </div>
 
         <div class="card">
-
             <div class="card-icon">🤝</div>
-
             <h3>Teamwork</h3>
-
             <p>
                 Six individuals working together
                 toward one unforgettable future.
             </p>
-
         </div>
 
     </div>
-
 </section>
 
 <!-- FOOTER -->
 
 <footer>
-
-    <p>
-        THE ENGINEERING COLLECTIVE
-    </p>
-
-    <p style="margin-top:8px;">
-        ECE 1A • BATCH 2026–2027
-    </p>
-
+    <p>THE ENGINEERING COLLECTIVE</p>
+    <p style="margin-top:8px;">ECE 1A • BATCH 2026–2027</p>
     <p style="margin-top:8px;">
         Connected by Curiosity. Driven by Innovation. ⚡
     </p>
-
 </footer>
 
-<!-- =================================
-     MOTIVATIONAL ENVELOPE
-================================= -->
+<!-- MOTIVATIONAL ENVELOPE -->
 
 <div class="envelope-overlay" id="envelopeOverlay">
 
@@ -1148,9 +1010,7 @@ body.light .profile-panel {
             </div>
 
             <div class="envelope-flap"></div>
-
             <div class="envelope-pocket"></div>
-
             <div class="envelope-heart">💙</div>
 
         </div>
@@ -1172,14 +1032,10 @@ body.light .profile-panel {
             </button>
 
         </div>
-
     </div>
-
 </div>
 
-<!-- =================================
-     CABUCOS PROFILE MODAL
-================================= -->
+<!-- ALLEN PROFILE MODAL -->
 
 <div class="profile-overlay" id="profileOverlay" aria-hidden="true">
 
@@ -1202,7 +1058,7 @@ body.light .profile-panel {
             </div>
 
             <h2 id="profileTitle">
-                MEET AKLLEN CRIS CABUCOS
+                MEET ALLEN CRIS CABUCOS
             </h2>
 
         </div>
@@ -1218,7 +1074,6 @@ body.light .profile-panel {
                 </div>
 
                 <label class="photo-upload">
-
                     Upload profile picture
 
                     <input
@@ -1227,7 +1082,6 @@ body.light .profile-panel {
                         accept="image/*"
                         onchange="previewMemberPhoto(event)"
                     >
-
                 </label>
 
             </div>
@@ -1237,22 +1091,17 @@ body.light .profile-panel {
             <div class="profile-fields">
 
                 <div class="profile-field full">
-
-                    <label for="profileName">
-                        Full Name
-                    </label>
+                    <label for="profileName">Full Name</label>
 
                     <input
                         id="profileName"
                         type="text"
-                        value="Akllen Cris Cabucos"
+                        value="Allen Cris Cabucos"
                         required
                     >
-
                 </div>
 
                 <div class="profile-field">
-
                     <label for="profileHobby">
                         Hobby / Interests
                     </label>
@@ -1262,11 +1111,9 @@ body.light .profile-panel {
                         type="text"
                         value="Side hustling and just wandering around"
                     >
-
                 </div>
 
                 <div class="profile-field">
-
                     <label for="profilePersonality">
                         Personality
                     </label>
@@ -1276,24 +1123,18 @@ body.light .profile-panel {
                         type="text"
                         value="Friendly"
                     >
-
                 </div>
 
                 <div class="profile-field full">
-
-                    <label for="profileFunFact">
-                        About Me
-                    </label>
+                    <label for="profileFunFact">About Me</label>
 
                     <textarea
                         id="profileFunFact"
                         placeholder="Write a short personal description..."
                     ></textarea>
-
                 </div>
 
                 <div class="profile-field full">
-
                     <label for="profileEngineering">
                         Engineering Interests / Goals
                     </label>
@@ -1302,7 +1143,6 @@ body.light .profile-panel {
                         id="profileEngineering"
                         placeholder="What interests you about electronics engineering?"
                     ></textarea>
-
                 </div>
 
             </div>
@@ -1311,7 +1151,8 @@ body.light .profile-panel {
 
             <div class="profile-actions">
 
-                <button class="profile-action profile-save" type="submit">
+                <button class="profile-action profile-save"
+                        type="submit">
                     Save Profile
                 </button>
 
@@ -1328,16 +1169,12 @@ body.light .profile-panel {
             </p>
 
         </form>
-
     </section>
-
 </div>
 
 <script>
 
-/* =================================
-   PARTICLES
-================================= */
+/* PARTICLES */
 
 const particles = document.getElementById("particles");
 
@@ -1361,12 +1198,9 @@ for (let i = 0; i < 45; i++) {
     particle.style.height = particle.style.width;
 
     particles.appendChild(particle);
-
 }
 
-/* =================================
-   THEME SWITCH
-================================= */
+/* THEME SWITCH */
 
 function changeTheme() {
 
@@ -1379,102 +1213,62 @@ function changeTheme() {
         ? "☀️ Light mode activated!"
         : "🌙 Dark mode activated!"
     );
-
 }
 
-/* =================================
-   MOTIVATIONAL QUOTES
-================================= */
+/* MOTIVATIONAL QUOTES */
 
 const quotes = [
 
     "Success is built one problem solved at a time.",
-
     "Dream big. Study hard. Build the future.",
-
     "The difficult roads lead to the greatest destinations.",
-
     "We are not just students. We are future engineers.",
-
     "Electricity powers the world. Our ambition powers our future.",
-
     "One batch. One goal. Unlimited potential.",
-
     "Never stop learning, never stop building.",
-
     "Today we study. Tomorrow we engineer the future.",
-
     "Your struggles today are building your strength for tomorrow.",
-
     "You don't need to be perfect. You just need to keep improving.",
-
     "Every circuit starts with an idea. Every great engineer starts with a dream.",
-
     "The best way to predict your future is to build it.",
-
     "Small progress is still progress. Keep going.",
-
     "Don't let difficult subjects convince you that you're incapable.",
-
     "You belong in this field. Keep learning and keep growing.",
-
     "Great things take time. Trust your process.",
-
     "Be curious. Be brave. Be the engineer you dreamed of becoming.",
-
     "Failure is not the end of your journey. It's part of your learning.",
-
     "Your future self will thank you for not giving up today.",
-
     "Keep showing up. Your hard work will eventually speak for itself.",
-
     "You can do difficult things, one step at a time.",
-
     "Behind every successful engineer is a student who refused to quit.",
-
     "Learn it. Build it. Improve it. Repeat.",
-
     "Your potential is greater than your doubts.",
-
     "Six minds, one dream, and a future full of possibilities.",
-
     "The world needs the ideas you haven't created yet.",
-
     "Stay focused. Stay humble. Keep moving forward.",
-
     "One day, the things you're struggling with today will become your strengths.",
-
     "Work hard in silence. Let your achievements make the noise.",
-
     "Engineering is not about knowing everything. It's about never stopping to learn."
 
 ];
 
 let previousQuoteIndex = -1;
 
-/* RANDOM QUOTE */
-
 function getRandomQuote() {
 
     let randomIndex;
 
     do {
-
         randomIndex = Math.floor(Math.random() * quotes.length);
-
     }
-
     while (randomIndex === previousQuoteIndex);
 
     previousQuoteIndex = randomIndex;
 
     return quotes[randomIndex];
-
 }
 
-/* =================================
-   OPEN ENVELOPE MODAL
-================================= */
+/* OPEN ENVELOPE */
 
 function openEnvelope() {
 
@@ -1494,7 +1288,6 @@ function openEnvelope() {
 
     document.getElementById("letterQuote").textContent =
         getRandomQuote();
-
 }
 
 /* OPEN LETTER */
@@ -1515,12 +1308,9 @@ function openLetter() {
 
     document.getElementById("tapText").textContent =
         "💙 A little reminder to keep going.";
-
 }
 
-/* =================================
-   ANOTHER MESSAGE
-================================= */
+/* ANOTHER MESSAGE */
 
 function newMessage() {
 
@@ -1529,9 +1319,7 @@ function newMessage() {
     const quoteElement = document.getElementById("letterQuote");
 
     if (!envelope.classList.contains("open")) {
-
         openLetter();
-
     }
 
     quoteElement.style.opacity = "0";
@@ -1543,12 +1331,9 @@ function newMessage() {
         quoteElement.style.opacity = "1";
 
     }, 250);
-
 }
 
-/* =================================
-   CLOSE ENVELOPE
-================================= */
+/* CLOSE ENVELOPE */
 
 function closeEnvelope() {
 
@@ -1561,7 +1346,6 @@ function closeEnvelope() {
     overlay.classList.remove("opened");
 
     overlay.classList.remove("show");
-
 }
 
 /* CLICK OUTSIDE ENVELOPE */
@@ -1570,30 +1354,24 @@ document.getElementById("envelopeOverlay")
 .addEventListener("click", function(e) {
 
     if (e.target === this) {
-
         closeEnvelope();
-
     }
 
 });
 
-/* =================================
-   CABUCOS PROFILE
-================================= */
+/* ALLEN PROFILE */
 
-/* Only Cabucos opens a profile. */
+/* Only Allen's name opens a profile. */
 
 function memberClick() {
-
     openCabucosProfile();
-
 }
 
 /* DEFAULT PROFILE INFORMATION */
 
 const defaultProfile = {
 
-    name: "Akllen Cris Cabucos",
+    name: "Allen Cris Cabucos",
 
     hobby: "Side hustling and just wandering around",
 
@@ -1622,6 +1400,17 @@ try {
             ...JSON.parse(savedProfile)
         };
 
+        // Correct previously saved incorrect spelling.
+        if (memberProfile.name.trim().toLowerCase() ===
+            "akllen cris cabucos") {
+
+            memberProfile.name = defaultProfile.name;
+
+            localStorage.setItem(
+                "cabucosProfile",
+                JSON.stringify(memberProfile)
+            );
+        }
     }
 
 } catch (error) {
@@ -1632,7 +1421,7 @@ try {
 
 let pendingPhoto = "";
 
-/* OPEN CABUCOS PROFILE */
+/* OPEN ALLEN PROFILE */
 
 function openCabucosProfile() {
 
@@ -1666,7 +1455,6 @@ function openCabucosProfile() {
         "aria-hidden",
         "false"
     );
-
 }
 
 /* DISPLAY PROFILE PICTURE */
@@ -1696,9 +1484,7 @@ function renderProfilePhoto(photo, name) {
             .map(part => part[0] || "")
             .join("")
             .toUpperCase();
-
     }
-
 }
 
 /* UPLOAD PROFILE PICTURE */
@@ -1716,7 +1502,6 @@ function previewMemberPhoto(event) {
         event.target.value = "";
 
         return;
-
     }
 
     if (file.size > 3 * 1024 * 1024) {
@@ -1726,7 +1511,6 @@ function previewMemberPhoto(event) {
         event.target.value = "";
 
         return;
-
     }
 
     const reader = new FileReader();
@@ -1739,11 +1523,9 @@ function previewMemberPhoto(event) {
             pendingPhoto,
             document.getElementById("profileName").value
         );
-
     };
 
     reader.readAsDataURL(file);
-
 }
 
 /* SAVE PROFILE */
@@ -1781,7 +1563,7 @@ function saveMemberProfile(event) {
         document.getElementById("profileTitle").textContent =
             "MEET " + memberProfile.name.toUpperCase();
 
-        alert("Cabucos profile saved successfully! 💙");
+        alert("Allen's profile saved successfully! 💙");
 
         closeMemberProfile();
 
@@ -1790,9 +1572,7 @@ function saveMemberProfile(event) {
         alert(
             "Could not save your profile. Try using a smaller photo."
         );
-
     }
-
 }
 
 /* CLOSE PROFILE */
@@ -1804,7 +1584,6 @@ function closeMemberProfile() {
     overlay.classList.remove("show");
 
     overlay.setAttribute("aria-hidden", "true");
-
 }
 
 /* CLICK OUTSIDE PROFILE */
@@ -1813,9 +1592,7 @@ document.getElementById("profileOverlay")
 .addEventListener("click", function(event) {
 
     if (event.target === this) {
-
         closeMemberProfile();
-
     }
 
 });
@@ -1829,28 +1606,20 @@ document.addEventListener("keydown", function(event) {
         closeEnvelope();
 
         closeMemberProfile();
-
     }
 
 });
 
-/* =================================
-   EXPLORE BUTTON
-================================= */
+/* EXPLORE BUTTON */
 
 function explore() {
 
     document.getElementById("explore").scrollIntoView({
-
         behavior: "smooth"
-
     });
-
 }
 
-/* =================================
-   BUTTON CLICK FEEDBACK
-================================= */
+/* BUTTON CLICK FEEDBACK */
 
 document.querySelectorAll("button").forEach(button => {
 
