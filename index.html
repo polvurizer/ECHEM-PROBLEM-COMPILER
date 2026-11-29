@@ -278,13 +278,28 @@ body.light .members h2 {
     background: rgba(255,255,255,0.07);
     backdrop-filter: blur(10px);
     transition: 0.3s;
-    cursor: pointer;
 }
 
 .member:hover {
     transform: translateY(-6px);
     border-color: #70edff;
     box-shadow: 0 0 20px rgba(90,230,255,0.2);
+}
+
+/* CABUCOS PROFILE BUTTON */
+
+.profile-member {
+    cursor: pointer;
+    min-width: 150px;
+}
+
+.profile-member::after {
+    content: "VIEW PROFILE ↗";
+    display: block;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: #82efff;
+    margin-top: 5px;
 }
 
 /* QUOTE */
@@ -562,7 +577,7 @@ footer {
     z-index: 1;
 }
 
-/* CONTROLS */
+/* ENVELOPE CONTROLS */
 
 .envelope-controls {
     display: flex;
@@ -638,10 +653,208 @@ footer {
     cursor: pointer;
 }
 
+/* =================================
+   CABUCOS PROFILE MODAL
+================================= */
+
+.profile-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 150;
+    background: rgba(2,8,25,.82);
+    backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s;
+}
+
+.profile-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.profile-panel {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 30px;
+    border: 1px solid rgba(120,230,255,.35);
+    border-radius: 24px;
+    background: linear-gradient(145deg,rgba(9,31,69,.98),rgba(12,73,112,.97));
+    box-shadow: 0 25px 80px rgba(0,0,0,.45);
+    color: #fff;
+}
+
+body.light .profile-panel {
+    background: linear-gradient(145deg,#f4fbff,#dceeff);
+    color: #102448;
+}
+
+.profile-close {
+    position: absolute;
+    right: 18px;
+    top: 14px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.profile-heading {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.profile-kicker {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #82efff;
+    font-weight: bold;
+}
+
+.profile-heading h2 {
+    font-size: 25px;
+    margin-top: 7px;
+}
+
+.profile-photo-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.profile-photo {
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #76eaff;
+    box-shadow: 0 0 25px rgba(70,220,255,.22);
+    background: linear-gradient(135deg,#1d5796,#0b8aa9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+    font-weight: bold;
+    color: #fff;
+    overflow: hidden;
+}
+
+.profile-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.photo-upload {
+    font-size: 12px;
+    color: #bceaff;
+    cursor: pointer;
+    text-align: center;
+}
+
+.photo-upload input {
+    display: block;
+    max-width: 220px;
+    margin: 8px auto 0;
+    font-size: 11px;
+}
+
+.profile-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+}
+
+.profile-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.profile-field.full {
+    grid-column: 1 / -1;
+}
+
+.profile-field label {
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #8beaff;
+    font-weight: bold;
+}
+
+.profile-field input,
+.profile-field textarea {
+    width: 100%;
+    border: 1px solid rgba(120,230,255,.28);
+    border-radius: 11px;
+    padding: 11px 12px;
+    background: rgba(255,255,255,.08);
+    color: inherit;
+    font: 14px Arial;
+    outline: none;
+}
+
+.profile-field input:focus,
+.profile-field textarea:focus {
+    border-color: #70edff;
+    box-shadow: 0 0 0 3px rgba(112,237,255,.12);
+}
+
+.profile-field textarea {
+    resize: vertical;
+    min-height: 75px;
+}
+
+.profile-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.profile-action {
+    border: 0;
+    border-radius: 30px;
+    padding: 12px 22px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.profile-save {
+    background: linear-gradient(90deg,#45dfff,#71a9ff);
+    color: #09244a;
+}
+
+.profile-cancel {
+    background: rgba(255,255,255,.1);
+    color: inherit;
+    border: 1px solid rgba(255,255,255,.25);
+}
+
+.profile-hint {
+    text-align: center;
+    font-size: 11px;
+    opacity: .7;
+    margin-top: 14px;
+    line-height: 1.5;
+}
+
 /* RESPONSIVE */
 
 @media (max-width: 600px) {
-
     nav {
         padding: 18px 5%;
     }
@@ -693,8 +906,23 @@ footer {
     .envelope-controls {
         margin-top: 60px;
     }
-}
 
+    .profile-panel {
+        padding: 24px 18px;
+    }
+
+    .profile-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-field.full {
+        grid-column: auto;
+    }
+
+    .profile-heading h2 {
+        font-size: 21px;
+    }
+}
 </style>
 </head>
 
@@ -723,7 +951,6 @@ footer {
     </div>
 
 </nav>
-
 
 <!-- HERO SECTION -->
 
@@ -755,7 +982,6 @@ footer {
 
     </div>
 
-
     <!-- MEMBERS -->
 
     <div class="members">
@@ -764,34 +990,41 @@ footer {
 
         <div class="member-container">
 
-            <div class="member" onclick="memberClick('Cabucos')">
-                Cabucos
+            <!-- ONLY CABUCOS HAS A PROFILE -->
+
+            <div
+                class="member profile-member"
+                onclick="memberClick()"
+                role="button"
+                tabindex="0"
+                onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();memberClick()}"
+            >
+                Akllen Cris Cabucos
             </div>
 
-            <div class="member" onclick="memberClick('Laguardia')">
+            <div class="member">
                 Laguardia
             </div>
 
-            <div class="member" onclick="memberClick('Briobo')">
+            <div class="member">
                 Briobo
             </div>
 
-            <div class="member" onclick="memberClick('Flores')">
+            <div class="member">
                 Flores
             </div>
 
-            <div class="member" onclick="memberClick('Javil')">
+            <div class="member">
                 Javil
             </div>
 
-            <div class="member" onclick="memberClick('Moreno')">
+            <div class="member">
                 Moreno
             </div>
 
         </div>
 
     </div>
-
 
     <!-- QUOTE -->
 
@@ -802,7 +1035,6 @@ footer {
     </div>
 
 </section>
-
 
 <!-- JOURNEY SECTION -->
 
@@ -829,7 +1061,6 @@ footer {
 
         </div>
 
-
         <div class="card">
 
             <div class="card-icon">⚡</div>
@@ -842,7 +1073,6 @@ footer {
             </p>
 
         </div>
-
 
         <div class="card">
 
@@ -860,7 +1090,6 @@ footer {
     </div>
 
 </section>
-
 
 <!-- FOOTER -->
 
@@ -880,7 +1109,6 @@ footer {
 
 </footer>
 
-
 <!-- =================================
      MOTIVATIONAL ENVELOPE
 ================================= -->
@@ -898,7 +1126,6 @@ footer {
         <p class="envelope-subtitle">
             You deserve a little reminder today.
         </p>
-
 
         <div class="envelope" id="envelope" onclick="openLetter()">
 
@@ -928,26 +1155,20 @@ footer {
 
         </div>
 
-
         <p class="tap-text" id="tapText">
             ✨ Tap the envelope to open your message ✨
         </p>
-
 
         <div class="envelope-controls">
 
             <button class="envelope-control next-message"
                     onclick="newMessage()">
-
                 🔄 Another Message
-
             </button>
 
             <button class="envelope-control close-message"
                     onclick="closeEnvelope()">
-
                 ✖ Close
-
             </button>
 
         </div>
@@ -956,6 +1177,161 @@ footer {
 
 </div>
 
+<!-- =================================
+     CABUCOS PROFILE MODAL
+================================= -->
+
+<div class="profile-overlay" id="profileOverlay" aria-hidden="true">
+
+    <section class="profile-panel"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="profileTitle">
+
+        <button class="profile-close"
+                type="button"
+                onclick="closeMemberProfile()"
+                aria-label="Close profile">
+            &times;
+        </button>
+
+        <div class="profile-heading">
+
+            <div class="profile-kicker">
+                ECE 1A • THE ENGINEERING COLLECTIVE
+            </div>
+
+            <h2 id="profileTitle">
+                MEET AKLLEN CRIS CABUCOS
+            </h2>
+
+        </div>
+
+        <form id="profileForm" onsubmit="saveMemberProfile(event)">
+
+            <!-- PROFILE PICTURE -->
+
+            <div class="profile-photo-wrap">
+
+                <div class="profile-photo" id="profilePhotoPreview">
+                    AC
+                </div>
+
+                <label class="photo-upload">
+
+                    Upload profile picture
+
+                    <input
+                        id="profilePhotoInput"
+                        type="file"
+                        accept="image/*"
+                        onchange="previewMemberPhoto(event)"
+                    >
+
+                </label>
+
+            </div>
+
+            <!-- PROFILE INFORMATION -->
+
+            <div class="profile-fields">
+
+                <div class="profile-field full">
+
+                    <label for="profileName">
+                        Full Name
+                    </label>
+
+                    <input
+                        id="profileName"
+                        type="text"
+                        value="Akllen Cris Cabucos"
+                        required
+                    >
+
+                </div>
+
+                <div class="profile-field">
+
+                    <label for="profileHobby">
+                        Hobby / Interests
+                    </label>
+
+                    <input
+                        id="profileHobby"
+                        type="text"
+                        value="Side hustling and just wandering around"
+                    >
+
+                </div>
+
+                <div class="profile-field">
+
+                    <label for="profilePersonality">
+                        Personality
+                    </label>
+
+                    <input
+                        id="profilePersonality"
+                        type="text"
+                        value="Friendly"
+                    >
+
+                </div>
+
+                <div class="profile-field full">
+
+                    <label for="profileFunFact">
+                        About Me
+                    </label>
+
+                    <textarea
+                        id="profileFunFact"
+                        placeholder="Write a short personal description..."
+                    ></textarea>
+
+                </div>
+
+                <div class="profile-field full">
+
+                    <label for="profileEngineering">
+                        Engineering Interests / Goals
+                    </label>
+
+                    <textarea
+                        id="profileEngineering"
+                        placeholder="What interests you about electronics engineering?"
+                    ></textarea>
+
+                </div>
+
+            </div>
+
+            <!-- PROFILE BUTTONS -->
+
+            <div class="profile-actions">
+
+                <button class="profile-action profile-save" type="submit">
+                    Save Profile
+                </button>
+
+                <button class="profile-action profile-cancel"
+                        type="button"
+                        onclick="closeMemberProfile()">
+                    Close
+                </button>
+
+            </div>
+
+            <p class="profile-hint">
+                Your profile and photo are saved in this browser only.
+            </p>
+
+        </form>
+
+    </section>
+
+</div>
 
 <script>
 
@@ -988,7 +1364,6 @@ for (let i = 0; i < 45; i++) {
 
 }
 
-
 /* =================================
    THEME SWITCH
 ================================= */
@@ -1006,7 +1381,6 @@ function changeTheme() {
     );
 
 }
-
 
 /* =================================
    MOTIVATIONAL QUOTES
@@ -1078,7 +1452,6 @@ const quotes = [
 
 let previousQuoteIndex = -1;
 
-
 /* RANDOM QUOTE */
 
 function getRandomQuote() {
@@ -1098,7 +1471,6 @@ function getRandomQuote() {
     return quotes[randomIndex];
 
 }
-
 
 /* =================================
    OPEN ENVELOPE MODAL
@@ -1125,7 +1497,6 @@ function openEnvelope() {
 
 }
 
-
 /* OPEN LETTER */
 
 function openLetter() {
@@ -1146,7 +1517,6 @@ function openLetter() {
         "💙 A little reminder to keep going.";
 
 }
-
 
 /* =================================
    ANOTHER MESSAGE
@@ -1176,9 +1546,8 @@ function newMessage() {
 
 }
 
-
 /* =================================
-   CLOSE MODAL
+   CLOSE ENVELOPE
 ================================= */
 
 function closeEnvelope() {
@@ -1195,8 +1564,7 @@ function closeEnvelope() {
 
 }
 
-
-/* CLICK OUTSIDE */
+/* CLICK OUTSIDE ENVELOPE */
 
 document.getElementById("envelopeOverlay")
 .addEventListener("click", function(e) {
@@ -1209,55 +1577,262 @@ document.getElementById("envelopeOverlay")
 
 });
 
+/* =================================
+   CABUCOS PROFILE
+================================= */
 
-/* ESCAPE KEY */
+/* Only Cabucos opens a profile. */
 
-document.addEventListener("keydown", function(e) {
+function memberClick() {
 
-    if (e.key === "Escape") {
+    openCabucosProfile();
 
-        closeEnvelope();
+}
+
+/* DEFAULT PROFILE INFORMATION */
+
+const defaultProfile = {
+
+    name: "Akllen Cris Cabucos",
+
+    hobby: "Side hustling and just wandering around",
+
+    personality: "Friendly",
+
+    about: "",
+
+    engineering: "",
+
+    photo: ""
+
+};
+
+/* LOAD SAVED PROFILE */
+
+let memberProfile = { ...defaultProfile };
+
+try {
+
+    const savedProfile = localStorage.getItem("cabucosProfile");
+
+    if (savedProfile) {
+
+        memberProfile = {
+            ...defaultProfile,
+            ...JSON.parse(savedProfile)
+        };
+
+    }
+
+} catch (error) {
+
+    console.error("Could not load profile:", error);
+
+}
+
+let pendingPhoto = "";
+
+/* OPEN CABUCOS PROFILE */
+
+function openCabucosProfile() {
+
+    document.getElementById("profileName").value =
+        memberProfile.name;
+
+    document.getElementById("profileHobby").value =
+        memberProfile.hobby;
+
+    document.getElementById("profilePersonality").value =
+        memberProfile.personality;
+
+    document.getElementById("profileFunFact").value =
+        memberProfile.about;
+
+    document.getElementById("profileEngineering").value =
+        memberProfile.engineering;
+
+    document.getElementById("profilePhotoInput").value = "";
+
+    pendingPhoto = memberProfile.photo || "";
+
+    renderProfilePhoto(pendingPhoto, memberProfile.name);
+
+    document.getElementById("profileTitle").textContent =
+        "MEET " + memberProfile.name.toUpperCase();
+
+    document.getElementById("profileOverlay").classList.add("show");
+
+    document.getElementById("profileOverlay").setAttribute(
+        "aria-hidden",
+        "false"
+    );
+
+}
+
+/* DISPLAY PROFILE PICTURE */
+
+function renderProfilePhoto(photo, name) {
+
+    const preview = document.getElementById("profilePhotoPreview");
+
+    preview.innerHTML = "";
+
+    if (photo) {
+
+        const image = document.createElement("img");
+
+        image.src = photo;
+
+        image.alt = "Profile picture of " + name;
+
+        preview.appendChild(image);
+
+    } else {
+
+        preview.textContent = name
+            .trim()
+            .split(/\s+/)
+            .slice(0, 2)
+            .map(part => part[0] || "")
+            .join("")
+            .toUpperCase();
+
+    }
+
+}
+
+/* UPLOAD PROFILE PICTURE */
+
+function previewMemberPhoto(event) {
+
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+
+        alert("Please choose an image file.");
+
+        event.target.value = "";
+
+        return;
+
+    }
+
+    if (file.size > 3 * 1024 * 1024) {
+
+        alert("Please choose a photo smaller than 3 MB.");
+
+        event.target.value = "";
+
+        return;
+
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function() {
+
+        pendingPhoto = reader.result;
+
+        renderProfilePhoto(
+            pendingPhoto,
+            document.getElementById("profileName").value
+        );
+
+    };
+
+    reader.readAsDataURL(file);
+
+}
+
+/* SAVE PROFILE */
+
+function saveMemberProfile(event) {
+
+    event.preventDefault();
+
+    memberProfile = {
+
+        name: document.getElementById("profileName").value.trim(),
+
+        hobby: document.getElementById("profileHobby").value.trim(),
+
+        personality: document.getElementById("profilePersonality").value.trim(),
+
+        about: document.getElementById("profileFunFact").value.trim(),
+
+        engineering: document.getElementById("profileEngineering").value.trim(),
+
+        photo: pendingPhoto
+
+    };
+
+    try {
+
+        localStorage.setItem(
+            "cabucosProfile",
+            JSON.stringify(memberProfile)
+        );
+
+        document.querySelector(".profile-member").textContent =
+            memberProfile.name;
+
+        document.getElementById("profileTitle").textContent =
+            "MEET " + memberProfile.name.toUpperCase();
+
+        alert("Cabucos profile saved successfully! 💙");
+
+        closeMemberProfile();
+
+    } catch (error) {
+
+        alert(
+            "Could not save your profile. Try using a smaller photo."
+        );
+
+    }
+
+}
+
+/* CLOSE PROFILE */
+
+function closeMemberProfile() {
+
+    const overlay = document.getElementById("profileOverlay");
+
+    overlay.classList.remove("show");
+
+    overlay.setAttribute("aria-hidden", "true");
+
+}
+
+/* CLICK OUTSIDE PROFILE */
+
+document.getElementById("profileOverlay")
+.addEventListener("click", function(event) {
+
+    if (event.target === this) {
+
+        closeMemberProfile();
 
     }
 
 });
 
+/* ESCAPE KEY */
 
-/* =================================
-   MEMBER INTERACTION
-================================= */
+document.addEventListener("keydown", function(event) {
 
-function memberClick(name) {
+    if (event.key === "Escape") {
 
-    const descriptions = {
+        closeEnvelope();
 
-        "Cabucos":
-        "⚡ Fierce, determined, and ready to dominate the engineering field!",
+        closeMemberProfile();
 
-        "Laguardia":
-        "🧠 A mind full of ideas and potential!",
+    }
 
-        "Briobo":
-        "🔥 Strong determination and a spirit that never gives up!",
-
-        "Flores":
-        "💡 Creative, curious, and always ready to learn!",
-
-        "Javil":
-        "🚀 A future engineer with big dreams!",
-
-        "Moreno":
-        "🤝 A valuable part of the team and the journey!"
-
-    };
-
-    alert(
-        name + "\n\n" +
-        (descriptions[name] || "ECE 1A Future Engineer!")
-    );
-
-}
-
+});
 
 /* =================================
    EXPLORE BUTTON
@@ -1272,7 +1847,6 @@ function explore() {
     });
 
 }
-
 
 /* =================================
    BUTTON CLICK FEEDBACK
@@ -1293,6 +1867,11 @@ document.querySelectorAll("button").forEach(button => {
     });
 
 });
+
+/* LOAD SAVED NAME ON PAGE START */
+
+document.querySelector(".profile-member").textContent =
+    memberProfile.name;
 
 </script>
 
