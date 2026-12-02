@@ -9,832 +9,587 @@
 <meta name="description" content="ECE 1A Batch 2026-2027 — Connected by Curiosity. Driven by Innovation.">
 
 <style>
+/* =========================================
+   GENERAL SETTINGS
+========================================= */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-html { scroll-behavior: smooth; }
+html {
+    scroll-behavior: smooth;
+}
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    min-height: 100vh;
+    background: #071426;
+    color: #ffffff;
     overflow-x: hidden;
-    color: white;
-    background: linear-gradient(135deg, #07152f, #1642a5, #087ea4);
-    transition: background 0.7s, color 0.7s;
+    transition: background 0.4s, color 0.4s;
 }
 
-body.light {
-    background: linear-gradient(135deg, #dceeff, #86baff, #a2f0ff);
-    color: #102448;
+:root {
+    --primary: #4da8ff;
+    --secondary: #7c5cff;
+    --background: #071426;
+    --card: rgba(255,255,255,0.07);
+    --text: #ffffff;
+    --muted: #b8c7d9;
 }
 
-/* PARTICLES */
+body.light-mode {
+    --background: #eef4fc;
+    --card: rgba(255,255,255,0.85);
+    --text: #10243d;
+    --muted: #52657d;
+    background: var(--background);
+    color: var(--text);
+}
 
+body.light-mode .navbar {
+    background: rgba(238,244,252,0.9);
+}
+
+body.light-mode .nav-links a {
+    color: #10243d;
+}
+
+body.light-mode .hero p,
+body.light-mode .section-subtitle {
+    color: #52657d;
+}
+
+body.light-mode .member-card,
+body.light-mode .journey-card,
+body.light-mode .motivation-box,
+body.light-mode .profile-content {
+    color: #10243d;
+}
+
+body.light-mode .member-card p,
+body.light-mode .journey-card p,
+body.light-mode .profile-content p {
+    color: #52657d;
+}
+
+/* =========================================
+   BACKGROUND PARTICLES
+========================================= */
 #particles {
     position: fixed;
     inset: 0;
     pointer-events: none;
     overflow: hidden;
-    z-index: 0;
+    z-index: -1;
 }
 
 .particle {
     position: absolute;
-    background: #76f0ff;
+    width: 3px;
+    height: 3px;
+    background: #4da8ff;
     border-radius: 50%;
     opacity: 0.5;
-    animation: float 10s infinite linear;
-    box-shadow: 0 0 12px #76f0ff;
+    animation: float 12s linear infinite;
 }
 
 @keyframes float {
     0% {
-        transform: translateY(110vh) translateX(0);
+        transform: translateY(100vh);
         opacity: 0;
     }
-    20% { opacity: 0.7; }
+    20% {
+        opacity: 0.6;
+    }
     100% {
-        transform: translateY(-10vh) translateX(100px);
+        transform: translateY(-10vh);
         opacity: 0;
     }
 }
 
-/* NAVIGATION */
-
-nav {
-    position: absolute;
-    top: 0;
+/* =========================================
+   NAVIGATION
+========================================= */
+.navbar {
     width: 100%;
-    padding: 22px 7%;
+    padding: 20px 8%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    z-index: 5;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    background: rgba(7,20,38,0.85);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
 }
 
 .logo {
-    font-size: 18px;
+    font-size: 21px;
     font-weight: bold;
     letter-spacing: 2px;
-    color: #73eaff;
+    color: var(--primary);
 }
 
-.logo span {
-    color: white;
-    opacity: 0.8;
-    font-weight: normal;
-}
-
-body.light .logo span { color: #102448; }
-
-.nav-buttons {
+.nav-links {
     display: flex;
-    gap: 12px;
+    align-items: center;
+    gap: 25px;
 }
 
-.nav-btn {
-    border: 1px solid rgba(255,255,255,0.3);
-    background: rgba(255,255,255,0.08);
+.nav-links a {
+    text-decoration: none;
     color: white;
-    padding: 10px 15px;
-    border-radius: 30px;
-    cursor: pointer;
-    backdrop-filter: blur(10px);
+    font-size: 14px;
     transition: 0.3s;
 }
 
-body.light .nav-btn { color: #102448; }
-
-.nav-btn:hover {
-    transform: translateY(-3px);
-    background: rgba(100,220,255,0.2);
+.nav-links a:hover {
+    color: var(--primary);
 }
 
-/* HERO */
+.theme-button {
+    border: 1px solid var(--primary);
+    background: transparent;
+    color: var(--text);
+    padding: 8px 13px;
+    border-radius: 20px;
+    cursor: pointer;
+}
 
+/* =========================================
+   HERO SECTION
+========================================= */
 .hero {
-    position: relative;
-    z-index: 1;
     min-height: 100vh;
-    padding: 120px 20px 70px;
+    padding: 140px 8% 80px;
     display: flex;
     flex-direction: column;
-    align-items: center;
     justify-content: center;
+    align-items: center;
     text-align: center;
 }
 
-.badge {
-    display: inline-block;
-    padding: 9px 20px;
-    border: 1px solid rgba(100,230,255,0.4);
-    border-radius: 50px;
-    color: #82efff;
-    background: rgba(100,230,255,0.08);
-    margin-bottom: 25px;
-    animation: fadeUp 1s ease;
-    letter-spacing: 2px;
-    font-size: 12px;
-}
-
-h1 {
-    font-size: clamp(30px, 5vw, 65px);
-    font-weight: 900;
+.hero-label {
+    color: var(--primary);
     letter-spacing: 4px;
-    line-height: 1.3;
-    animation: fadeUp 1s ease;
-}
-
-.gradient-text {
-    background: linear-gradient(90deg, #56eaff, #a5c8ff, #64fff1);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    background-size: 200%;
-    animation: gradientMove 4s infinite linear;
-}
-
-@keyframes gradientMove {
-    0% { background-position: 0%; }
-    100% { background-position: 200%; }
-}
-
-.subtitle {
-    margin-top: 20px;
-    font-size: 17px;
-    color: #c6eaff;
-    max-width: 600px;
-    line-height: 1.7;
-    animation: fadeUp 1.3s ease;
-}
-
-.subtitle strong {
-    color: #ffffff;
-    font-weight: bold;
-}
-
-body.light .subtitle { color: #16365e; }
-body.light .subtitle strong { color: #0c2850; }
-
-/* BUTTONS */
-
-.buttons {
-    margin-top: 35px;
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 15px;
-}
-
-.main-btn {
-    padding: 15px 28px;
-    border-radius: 50px;
-    border: none;
-    cursor: pointer;
-    font-weight: bold;
-    font-size: 14px;
-    transition: 0.35s;
-}
-
-.primary {
-    background: linear-gradient(90deg, #45dfff, #71a9ff);
-    color: #09244a;
-    box-shadow: 0 0 25px rgba(70,220,255,0.25);
-}
-
-.secondary {
-    color: white;
-    background: rgba(255,255,255,0.1);
-    border: 1px solid rgba(255,255,255,0.3);
-    backdrop-filter: blur(10px);
-}
-
-body.light .secondary { color: #102448; }
-
-.main-btn:hover {
-    transform: translateY(-5px) scale(1.04);
-    box-shadow: 0 0 30px rgba(70,220,255,0.5);
-}
-
-.main-btn:active { transform: scale(0.95); }
-
-/* MEMBERS */
-
-.members {
-    margin-top: 65px;
-    animation: fadeUp 1.5s ease;
-}
-
-.members h2 {
-    font-size: 17px;
-    letter-spacing: 3px;
-    color: #8beaff;
+    font-size: 13px;
     margin-bottom: 20px;
 }
 
-body.light .members h2 { color: #164d91; }
-
-.member-container {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    max-width: 700px;
+.hero h1 {
+    font-size: clamp(40px, 7vw, 85px);
+    line-height: 1.1;
+    margin-bottom: 20px;
+    font-weight: 800;
 }
 
-.member {
-    padding: 12px 20px;
-    border-radius: 15px;
-    border: 1px solid rgba(120,230,255,0.25);
-    background: rgba(255,255,255,0.07);
-    backdrop-filter: blur(10px);
-    transition: 0.3s;
+.hero h1 span {
+    background: linear-gradient(90deg, #4da8ff, #9d7cff);
+    -webkit-background-clip: text;
+    color: transparent;
 }
 
-.member:hover {
-    transform: translateY(-6px);
-    border-color: #70edff;
-    box-shadow: 0 0 20px rgba(90,230,255,0.2);
+.hero p {
+    max-width: 650px;
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 17px;
+    margin-bottom: 30px;
 }
 
-.profile-member {
+.main-button {
+    padding: 14px 30px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #287dd5, #7555e8);
+    color: white;
+    font-weight: bold;
     cursor: pointer;
-    min-width: 150px;
-}
-
-.profile-member::after {
-    content: "VIEW PROFILE ↗";
-    display: block;
-    font-size: 9px;
-    letter-spacing: 1px;
-    color: #82efff;
-    margin-top: 5px;
-}
-
-/* QUOTE */
-
-.quote-box {
-    margin-top: 45px;
-    max-width: 600px;
-    min-height: 55px;
-    font-size: 16px;
-    font-style: italic;
-    color: #a9eaff;
+    text-decoration: none;
     transition: 0.3s;
 }
 
-body.light .quote-box { color: #194e82; }
+.main-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(77,168,255,0.3);
+}
 
-/* EXTRA SECTION */
+/* =========================================
+   SECTION SETTINGS
+========================================= */
+section {
+    padding: 90px 8%;
+}
 
-.extra-section {
-    position: relative;
-    z-index: 1;
-    padding: 80px 20px;
+.section-title {
     text-align: center;
-}
-
-.extra-section h2 {
-    font-size: 35px;
+    font-size: clamp(28px, 4vw, 45px);
     margin-bottom: 15px;
-    color: #75eaff;
 }
 
-body.light .extra-section h2 { color: #164d91; }
-
-.extra-section p {
-    opacity: 0.8;
-    margin-bottom: 35px;
+.section-title span {
+    color: var(--primary);
 }
 
-.cards {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 20px;
+.section-subtitle {
+    text-align: center;
+    color: var(--muted);
+    max-width: 650px;
+    margin: 0 auto 50px;
+    line-height: 1.7;
 }
 
-.card {
-    width: 250px;
+/* =========================================
+   MEMBER PROFILES
+========================================= */
+.members-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.member-card {
+    background: var(--card);
+    border: 1px solid rgba(77,168,255,0.18);
+    border-radius: 18px;
     padding: 30px 20px;
-    border-radius: 20px;
-    background: rgba(255,255,255,0.07);
-    border: 1px solid rgba(120,230,255,0.2);
+    text-align: center;
+    cursor: pointer;
+    transition: 0.35s;
     backdrop-filter: blur(10px);
-    transition: 0.4s;
 }
 
-.card:hover {
+.member-card:hover {
     transform: translateY(-10px);
-    background: rgba(100,200,255,0.12);
-    box-shadow: 0 0 30px rgba(100,220,255,0.15);
+    border-color: var(--primary);
+    box-shadow: 0 12px 35px rgba(77,168,255,0.15);
 }
 
-.card-icon {
-    font-size: 35px;
-    margin-bottom: 15px;
-}
-
-.card h3 {
-    margin-bottom: 12px;
-    color: #76eaff;
-}
-
-body.light .card h3 { color: #164d91; }
-
-.card p {
-    line-height: 1.6;
-    font-size: 14px;
-}
-
-/* FOOTER */
-
-footer {
-    position: relative;
-    z-index: 1;
-    text-align: center;
-    padding: 30px 20px;
-    opacity: 0.7;
-    font-size: 13px;
-}
-
-/* ANIMATION */
-
-@keyframes fadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* MOTIVATION ENVELOPE */
-
-.envelope-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(2, 8, 25, 0.82);
-    backdrop-filter: blur(12px);
+.member-avatar {
+    width: 95px;
+    height: 95px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #287dd5, #7555e8);
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 100;
-    opacity: 0;
-    visibility: hidden;
-    transition: 0.4s;
-    padding: 20px;
+    font-size: 30px;
+    font-weight: bold;
+    overflow: hidden;
+    border: 3px solid rgba(77,168,255,0.5);
 }
 
-.envelope-overlay.show {
-    opacity: 1;
-    visibility: visible;
-}
-
-.envelope-container {
+.member-avatar img {
     width: 100%;
-    max-width: 440px;
-    text-align: center;
-    position: relative;
+    height: 100%;
+    object-fit: cover;
 }
 
-.envelope-title {
-    color: #80edff;
-    font-size: 22px;
-    margin-bottom: 15px;
-    letter-spacing: 2px;
+.member-card h3 {
+    margin-bottom: 8px;
+    font-size: 19px;
 }
 
-.envelope-subtitle {
-    color: #b9dcff;
+.member-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* =========================================
+   JOURNEY CARDS
+========================================= */
+.journey-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.journey-card {
+    background: var(--card);
+    border: 1px solid rgba(77,168,255,0.15);
+    padding: 30px;
+    border-radius: 18px;
+    transition: 0.3s;
+}
+
+.journey-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--primary);
+}
+
+.journey-icon {
+    font-size: 35px;
+    margin-bottom: 18px;
+}
+
+.journey-card h3 {
+    margin-bottom: 12px;
+}
+
+.journey-card p {
+    color: var(--muted);
+    line-height: 1.7;
     font-size: 14px;
-    margin-bottom: 35px;
+}
+
+/* =========================================
+   MOTIVATION ENVELOPE
+========================================= */
+.motivation-section {
+    text-align: center;
+}
+
+.motivation-box {
+    max-width: 600px;
+    margin: auto;
+    padding: 35px;
+    border-radius: 20px;
+    background: var(--card);
+    border: 1px solid rgba(77,168,255,0.2);
 }
 
 .envelope {
+    width: 150px;
+    height: 100px;
+    margin: 25px auto;
     position: relative;
-    width: 300px;
-    height: 200px;
-    margin: 0 auto;
+    background: #287dd5;
     cursor: pointer;
-    perspective: 1000px;
-    transition: transform 0.3s;
+    border-radius: 5px;
+    transition: 0.4s;
 }
 
-.envelope:hover { transform: translateY(-8px); }
-
-.envelope-back {
-    position: absolute;
-    inset: 0;
-    background: #2359a5;
-    border-radius: 8px;
-    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
-}
-
-.envelope-pocket {
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    height: 100%;
-    background: #4d8ee8;
-    clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
-    border-radius: 0 0 8px 8px;
-    z-index: 4;
-}
-
-.envelope-flap {
+.envelope::before {
+    content: "";
     position: absolute;
     top: 0;
-    width: 100%;
-    height: 100%;
-    background: #76c8ff;
-    clip-path: polygon(0 0, 100% 0, 50% 62%);
+    left: 0;
+    border-left: 75px solid transparent;
+    border-right: 75px solid transparent;
+    border-top: 60px solid #6eb8ff;
     transform-origin: top;
-    transition: transform 0.7s ease;
-    z-index: 5;
-}
-
-.envelope-heart {
-    position: absolute;
-    top: 82px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 6;
-    font-size: 35px;
-    transition: 0.4s;
-}
-
-.letter {
-    position: absolute;
-    width: 88%;
-    left: 6%;
-    height: 175px;
-    top: 12px;
-    background: #f4fbff;
-    color: #16365e;
-    border-radius: 8px;
-    padding: 25px 18px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    transition: 0.5s;
     z-index: 2;
-    transition: transform 0.8s cubic-bezier(.2,.8,.2,1);
-    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
 }
 
-.letter-small {
-    font-size: 11px;
-    letter-spacing: 2px;
-    color: #3979b9;
-    margin-bottom: 12px;
-}
-
-.letter-quote {
-    font-size: 17px;
-    font-weight: bold;
-    line-height: 1.5;
-    transition: opacity 0.25s;
-}
-
-.letter-author {
-    font-size: 12px;
-    margin-top: 12px;
-    color: #5980a8;
-}
-
-.envelope.open .envelope-flap {
+.envelope.open::before {
     transform: rotateX(180deg);
-    z-index: 1;
 }
 
-.envelope.open .envelope-heart {
-    opacity: 0;
-    transform: translateX(-50%) scale(0);
-}
-
-.envelope.open .letter {
-    transform: translateY(-125px);
-    transition-delay: 0.35s;
-    z-index: 7;
-}
-
-.envelope.open .envelope-pocket { z-index: 4; }
-.envelope.open .envelope-back { z-index: 1; }
-
-.envelope-controls {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-top: 65px;
-    opacity: 0;
-    transform: translateY(15px);
-    transition: 0.4s;
-}
-
-.envelope-overlay.opened .envelope-controls {
-    opacity: 1;
-    transform: translateY(0);
-    transition-delay: 0.8s;
-}
-
-.envelope-control {
-    border: none;
-    border-radius: 30px;
-    padding: 12px 22px;
-    cursor: pointer;
-    font-weight: bold;
-    transition: 0.3s;
-}
-
-.next-message {
-    background: linear-gradient(90deg, #45dfff, #71a9ff);
-    color: #09244a;
-}
-
-.close-message {
-    background: rgba(255,255,255,0.1);
-    color: white;
-    border: 1px solid rgba(255,255,255,0.3);
-}
-
-.envelope-control:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 0 20px rgba(100,220,255,0.3);
-}
-
-.tap-text {
-    color: #bceaff;
-    font-size: 13px;
-    margin-top: 25px;
-    animation: pulse 1.8s infinite;
-}
-
-@keyframes pulse {
-    0%, 100% { opacity: 0.5; }
-    50% { opacity: 1; }
-}
-
-.modal-x {
+.envelope::after {
+    content: "✉";
     position: absolute;
-    right: 5px;
-    top: -35px;
+    font-size: 35px;
+    color: white;
+    top: 32px;
+    left: 58px;
+}
+
+.quote {
+    min-height: 55px;
+    line-height: 1.7;
+    color: var(--muted);
+    margin: 20px 0;
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+.quote.show {
+    opacity: 1;
+}
+
+/* =========================================
+   PROFILE MODAL
+========================================= */
+.profile-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(8px);
+    z-index: 999;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.profile-modal.active {
+    display: flex;
+}
+
+.profile-content {
+    width: 100%;
+    max-width: 650px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #10243d;
+    border: 1px solid rgba(77,168,255,0.4);
+    border-radius: 20px;
+    padding: 35px;
+    position: relative;
+    animation: modalOpen 0.3s ease;
+}
+
+@keyframes modalOpen {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.close-modal {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    background: none;
     border: none;
-    background: transparent;
     color: white;
     font-size: 28px;
     cursor: pointer;
 }
 
-/* ALLEN PROFILE MODAL */
-
-.profile-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 150;
-    background: rgba(2,8,25,.82);
-    backdrop-filter: blur(12px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    opacity: 0;
-    visibility: hidden;
-    transition: .3s;
+.profile-content h2 {
+    color: #4da8ff;
+    margin-bottom: 8px;
 }
 
-.profile-overlay.show {
-    opacity: 1;
-    visibility: visible;
+.profile-description {
+    color: #b8c7d9;
+    font-size: 13px;
+    margin-bottom: 25px;
 }
 
-.profile-panel {
-    position: relative;
-    width: 100%;
-    max-width: 560px;
-    max-height: 90vh;
-    overflow-y: auto;
-    padding: 30px;
-    border: 1px solid rgba(120,230,255,.35);
-    border-radius: 24px;
-    background: linear-gradient(145deg,rgba(9,31,69,.98),rgba(12,73,112,.97));
-    box-shadow: 0 25px 80px rgba(0,0,0,.45);
-    color: #fff;
-}
-
-body.light .profile-panel {
-    background: linear-gradient(145deg,#f4fbff,#dceeff);
-    color: #102448;
-}
-
-.profile-close {
-    position: absolute;
-    right: 18px;
-    top: 14px;
-    border: 0;
-    background: transparent;
-    color: inherit;
-    font-size: 27px;
-    cursor: pointer;
-}
-
-.profile-heading {
-    text-align: center;
-    margin-bottom: 22px;
-}
-
-.profile-kicker {
-    font-size: 11px;
-    letter-spacing: 2px;
-    color: #82efff;
-    font-weight: bold;
-}
-
-.profile-heading h2 {
-    font-size: 25px;
-    margin-top: 7px;
-}
-
-.profile-photo-wrap {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    margin: 20px 0;
-}
-
-.profile-photo {
-    width: 132px;
-    height: 132px;
+.profile-picture {
+    width: 120px;
+    height: 120px;
     border-radius: 50%;
-    object-fit: cover;
-    border: 3px solid #76eaff;
-    box-shadow: 0 0 25px rgba(70,220,255,.22);
-    background: linear-gradient(135deg,#1d5796,#0b8aa9);
+    margin: 15px auto;
+    background: linear-gradient(135deg, #287dd5, #7555e8);
+    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 38px;
-    font-weight: bold;
-    color: #fff;
-    overflow: hidden;
+    font-size: 35px;
+    border: 3px solid #4da8ff;
 }
 
-.profile-photo img {
+.profile-picture img {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
-.photo-upload {
-    font-size: 12px;
-    color: #bceaff;
-    cursor: pointer;
-    text-align: center;
-}
-
-.photo-upload input {
+.profile-content label {
     display: block;
-    max-width: 220px;
-    margin: 8px auto 0;
-    font-size: 11px;
-}
-
-.profile-fields {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 13px;
-}
-
-.profile-field {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.profile-field.full { grid-column: 1 / -1; }
-
-.profile-field label {
-    font-size: 11px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: #8beaff;
+    margin: 18px 0 7px;
+    color: #9fcfff;
+    font-size: 13px;
     font-weight: bold;
 }
 
-.profile-field input,
-.profile-field textarea {
+.profile-content input,
+.profile-content textarea {
     width: 100%;
-    border: 1px solid rgba(120,230,255,.28);
-    border-radius: 11px;
-    padding: 11px 12px;
-    background: rgba(255,255,255,.08);
-    color: inherit;
-    font: 14px Arial;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(77,168,255,0.3);
+    background: #071426;
+    color: white;
     outline: none;
+    font-family: inherit;
 }
 
-.profile-field input:focus,
-.profile-field textarea:focus {
-    border-color: #70edff;
-    box-shadow: 0 0 0 3px rgba(112,237,255,.12);
-}
-
-.profile-field textarea {
+.profile-content textarea {
+    min-height: 85px;
     resize: vertical;
-    min-height: 75px;
 }
 
-.profile-actions {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    margin-top: 20px;
-    flex-wrap: wrap;
+.profile-content input:focus,
+.profile-content textarea:focus {
+    border-color: #4da8ff;
 }
 
-.profile-action {
-    border: 0;
-    border-radius: 30px;
-    padding: 12px 22px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: .2s;
+.profile-content input[type="file"] {
+    padding: 9px;
 }
 
 .profile-save {
-    background: linear-gradient(90deg,#45dfff,#71a9ff);
-    color: #09244a;
+    width: 100%;
+    margin-top: 25px;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #287dd5, #7555e8);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
 }
 
-.profile-cancel {
-    background: rgba(255,255,255,.1);
-    color: inherit;
-    border: 1px solid rgba(255,255,255,.25);
+.profile-save:hover {
+    opacity: 0.85;
 }
 
-.profile-hint {
+.profile-note {
+    color: #a9bed4;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 12px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+footer {
     text-align: center;
-    font-size: 11px;
-    opacity: .7;
-    margin-top: 14px;
-    line-height: 1.5;
+    padding: 35px 8%;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    color: var(--muted);
+    font-size: 13px;
 }
 
-/* RESPONSIVE */
+footer span {
+    color: var(--primary);
+}
 
-@media (max-width: 600px) {
-    nav { padding: 18px 5%; }
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+@media (max-width: 700px) {
+    .navbar {
+        padding: 15px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
 
-    .logo { font-size: 13px; }
+    .nav-links {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
 
-    .nav-btn {
-        padding: 8px 11px;
+    .nav-links a {
         font-size: 12px;
     }
 
-    h1 { letter-spacing: 2px; }
-
-    .subtitle { font-size: 14px; }
-
-    .member {
-        padding: 10px 14px;
-        font-size: 13px;
+    .hero {
+        padding-top: 160px;
     }
 
-    .card {
-        width: 90%;
-        max-width: 330px;
+    section {
+        padding: 70px 6%;
     }
 
-    .envelope {
-        width: 270px;
-        height: 180px;
+    .profile-content {
+        padding: 25px 20px;
     }
-
-    .letter { height: 155px; }
-
-    .envelope.open .letter {
-        transform: translateY(-110px);
-    }
-
-    .letter-quote { font-size: 15px; }
-
-    .envelope-controls { margin-top: 60px; }
-
-    .profile-panel { padding: 24px 18px; }
-
-    .profile-fields { grid-template-columns: 1fr; }
-
-    .profile-field.full { grid-column: auto; }
-
-    .profile-heading h2 { font-size: 21px; }
 }
 </style>
 </head>
@@ -843,804 +598,597 @@ body.light .profile-panel {
 
 <div id="particles"></div>
 
-<!-- NAVIGATION -->
+<!-- =========================================
+     NAVIGATION
+========================================= -->
+<nav class="navbar">
+    <div class="logo">ECE 1A</div>
 
-<nav>
-    <div class="logo">
-        ⚡ ECE 1A <span>| THE ENGINEERING COLLECTIVE</span>
-    </div>
-
-    <div class="nav-buttons">
-        <button class="nav-btn" onclick="changeTheme()">
-            🎨 Theme
-        </button>
-
-        <button class="nav-btn" onclick="openEnvelope()">
-            ✉️ Inspire
-        </button>
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#members">Members</a>
+        <a href="#journey">Our Journey</a>
+        <a href="#motivation">Motivation</a>
+        <button class="theme-button" onclick="toggleTheme()">☀ / ☾</button>
     </div>
 </nav>
 
-<!-- HERO SECTION -->
-
-<section class="hero">
-
-    <div class="badge">
-        ELECTRONICS ENGINEERING • BATCH 2026–2027
-    </div>
+<!-- =========================================
+     HERO
+========================================= -->
+<header class="hero" id="home">
+    <div class="hero-label">BATCH 2026–2027</div>
 
     <h1>
-        <span class="gradient-text">THE ENGINEERING</span><br>
-        <span class="gradient-text">COLLECTIVE</span>
+        THE ENGINEERING<br>
+        <span>COLLECTIVE</span>
     </h1>
 
-    <p class="subtitle">
-        <strong>ECE 1A</strong><br>
-        Connected by Curiosity. Driven by Innovation.
+    <p>
+        Connected by curiosity. Driven by innovation.
+        United by our passion for learning, creating,
+        and building a better future through engineering.
     </p>
 
-    <div class="buttons">
-        <button class="main-btn primary" onclick="explore()">
-            ⚡ EXPLORE OUR BATCH
-        </button>
+    <a href="#members" class="main-button">EXPLORE OUR BATCH</a>
+</header>
 
-        <button class="main-btn secondary" onclick="openEnvelope()">
-            💌 MOTIVATE US
-        </button>
-    </div>
+<!-- =========================================
+     MEMBERS
+========================================= -->
+<section id="members">
+    <h2 class="section-title">MEET THE <span>COLLECTIVE</span></h2>
 
-    <!-- MEMBERS -->
+    <p class="section-subtitle">
+        Every great system is built by different components.
+        Get to know the individuals who make up ECE 1A.
+        Click a profile to view or edit its information.
+    </p>
 
-    <div class="members">
-        <h2>MEET THE COLLECTIVE</h2>
+    <div class="members-grid">
 
-        <div class="member-container">
-
-            <div
-                class="member profile-member"
-                onclick="memberClick()"
-                role="button"
-                tabindex="0"
-                onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();memberClick()}"
-            >
-                Allen Cris Cabucos
-            </div>
-
-            <div class="member">Laguardia</div>
-            <div class="member">Briobo</div>
-            <div class="member">Flores</div>
-            <div class="member">Javil</div>
-            <div class="member">Moreno</div>
-
+        <div class="member-card" onclick="openProfile('allen')">
+            <div class="member-avatar" id="avatar-allen">AC</div>
+            <h3 id="name-allen">Allen Cris Cabucos</h3>
+            <p>View Profile</p>
         </div>
+
+        <div class="member-card" onclick="openProfile('javil')">
+            <div class="member-avatar" id="avatar-javil">J</div>
+            <h3 id="name-javil">Javil</h3>
+            <p>View Profile</p>
+        </div>
+
+        <div class="member-card" onclick="openProfile('briobo')">
+            <div class="member-avatar" id="avatar-briobo">B</div>
+            <h3 id="name-briobo">Briobo</h3>
+            <p>View Profile</p>
+        </div>
+
+        <div class="member-card" onclick="openProfile('laguardia')">
+            <div class="member-avatar" id="avatar-laguardia">L</div>
+            <h3 id="name-laguardia">Laguardia</h3>
+            <p>View Profile</p>
+        </div>
+
+        <div class="member-card" onclick="openProfile('flores')">
+            <div class="member-avatar" id="avatar-flores">F</div>
+            <h3 id="name-flores">Flores</h3>
+            <p>View Profile</p>
+        </div>
+
+        <div class="member-card" onclick="openProfile('moreno')">
+            <div class="member-avatar" id="avatar-moreno">M</div>
+            <h3 id="name-moreno">Moreno</h3>
+            <p>View Profile</p>
+        </div>
+
     </div>
-
-    <!-- QUOTE -->
-
-    <div class="quote-box" id="quote">
-        "Great engineers are not born. They are built through curiosity, dedication, and hard work."
-    </div>
-
 </section>
 
-<!-- JOURNEY SECTION -->
+<!-- =========================================
+     ENGINEERING JOURNEY
+========================================= -->
+<section id="journey">
+    <h2 class="section-title">OUR ENGINEERING <span>JOURNEY</span></h2>
 
-<section class="extra-section" id="explore">
+    <p class="section-subtitle">
+        More than just a classroom, this is where
+        ideas become possibilities and challenges
+        become opportunities to grow.
+    </p>
 
-    <h2>OUR ENGINEERING JOURNEY</h2>
+    <div class="journey-grid">
 
-    <p>More than classmates. Future engineers.</p>
+        <div class="journey-card">
+            <div class="journey-icon">⚡</div>
+            <h3>Curiosity</h3>
+            <p>
+                Every discovery begins with a question.
+                We continue exploring ideas and learning
+                how the world works.
+            </p>
+        </div>
 
-    <div class="cards">
-
-        <div class="card">
-            <div class="card-icon">📡</div>
+        <div class="journey-card">
+            <div class="journey-icon">⚙️</div>
             <h3>Innovation</h3>
             <p>
-                We explore technology, solve problems,
-                and turn ideas into reality.
+                We use creativity and technical knowledge
+                to develop ideas and find solutions to
+                different challenges.
             </p>
         </div>
 
-        <div class="card">
-            <div class="card-icon">⚡</div>
-            <h3>Engineering</h3>
+        <div class="journey-card">
+            <div class="journey-icon">🚀</div>
+            <h3>Growth</h3>
             <p>
-                Every challenge is an opportunity
-                to learn, improve, and grow.
+                Every lesson, project, and challenge
+                helps us improve as students and future
+                engineering professionals.
             </p>
         </div>
 
-        <div class="card">
-            <div class="card-icon">🤝</div>
-            <h3>Teamwork</h3>
+        <div class="journey-card">
+            <div class="journey-icon">🤝</div>
+            <h3>Unity</h3>
             <p>
-                Six individuals working together
-                toward one unforgettable future.
+                We learn better when we work together.
+                Collaboration makes our collective
+                stronger.
             </p>
         </div>
 
     </div>
 </section>
 
-<!-- FOOTER -->
+<!-- =========================================
+     MOTIVATION SECTION
+========================================= -->
+<section id="motivation" class="motivation-section">
+    <h2 class="section-title">A MESSAGE FOR <span>YOU</span></h2>
 
+    <p class="section-subtitle">
+        A little reminder for every ECE 1A student.
+        Open the envelope and receive a new message.
+    </p>
+
+    <div class="motivation-box">
+        <h3>YOUR DAILY MOTIVATION</h3>
+
+        <div class="envelope" id="envelope" onclick="newQuote()"></div>
+
+        <p class="quote" id="quote">
+            Click the envelope to reveal your message.
+        </p>
+
+        <button class="main-button" onclick="newQuote()">
+            OPEN MESSAGE
+        </button>
+    </div>
+</section>
+
+<!-- =========================================
+     PROFILE MODAL
+========================================= -->
+<div class="profile-modal" id="profileModal" onclick="closeOutside(event)">
+
+    <div class="profile-content">
+
+        <button class="close-modal" onclick="closeProfile()">×</button>
+
+        <h2 id="modalTitle">Member Profile</h2>
+
+        <p class="profile-description">
+            Complete your profile and let the collective
+            know more about you.
+        </p>
+
+        <div class="profile-picture" id="profilePicture">
+            <span id="profileInitials">ECE</span>
+        </div>
+
+        <label for="profileImage">PROFILE PICTURE</label>
+        <input type="file" id="profileImage" accept="image/*">
+
+        <label for="memberName">FULL NAME</label>
+        <input type="text" id="memberName" placeholder="Enter your full name">
+
+        <label for="memberHobby">HOBBIES AND INTERESTS</label>
+        <textarea id="memberHobby" placeholder="What do you enjoy doing?"></textarea>
+
+        <label for="memberPersonality">PERSONALITY</label>
+        <textarea id="memberPersonality" placeholder="Describe yourself in a few words"></textarea>
+
+        <label for="memberPictureDescription">PROFILE PICTURE DESCRIPTION</label>
+        <textarea id="memberPictureDescription" placeholder="Describe your chosen profile picture"></textarea>
+
+        <label for="memberAbout">ABOUT ME</label>
+        <textarea id="memberAbout" placeholder="Tell us something about yourself"></textarea>
+
+        <label for="memberGoals">ENGINEERING INTERESTS AND GOALS</label>
+        <textarea id="memberGoals" placeholder="What are your goals as an ECE student?"></textarea>
+
+        <button class="profile-save" onclick="saveProfile()">
+            SAVE PROFILE
+        </button>
+
+        <p class="profile-note">
+            Your profile is saved in this browser. It will not automatically
+            appear on other people's devices.
+        </p>
+
+    </div>
+</div>
+
+<!-- =========================================
+     FOOTER
+========================================= -->
 <footer>
-    <p>THE ENGINEERING COLLECTIVE</p>
-    <p style="margin-top:8px;">ECE 1A • BATCH 2026–2027</p>
-    <p style="margin-top:8px;">
-        Connected by Curiosity. Driven by Innovation. ⚡
+    <p>
+        © 2026–2027 <span>ECE 1A</span> | THE ENGINEERING COLLECTIVE
+    </p>
+    <p style="margin-top: 8px;">
+        Connected by Curiosity. Driven by Innovation.
     </p>
 </footer>
 
-<!-- MOTIVATIONAL ENVELOPE -->
-
-<div class="envelope-overlay" id="envelopeOverlay">
-
-    <div class="envelope-container">
-
-        <button class="modal-x" onclick="closeEnvelope()">✕</button>
-
-        <h2 class="envelope-title">
-            A MESSAGE FOR YOU 💙
-        </h2>
-
-        <p class="envelope-subtitle">
-            You deserve a little reminder today.
-        </p>
-
-        <div class="envelope" id="envelope" onclick="openLetter()">
-
-            <div class="envelope-back"></div>
-
-            <div class="letter">
-
-                <div class="letter-small">
-                    ECE 1A • MESSAGE
-                </div>
-
-                <div class="letter-quote" id="letterQuote">
-                    Your journey is just beginning.
-                </div>
-
-                <div class="letter-author">
-                    — THE ENGINEERING COLLECTIVE 💙
-                </div>
-
-            </div>
-
-            <div class="envelope-flap"></div>
-            <div class="envelope-pocket"></div>
-            <div class="envelope-heart">💙</div>
-
-        </div>
-
-        <p class="tap-text" id="tapText">
-            ✨ Tap the envelope to open your message ✨
-        </p>
-
-        <div class="envelope-controls">
-
-            <button class="envelope-control next-message"
-                    onclick="newMessage()">
-                🔄 Another Message
-            </button>
-
-            <button class="envelope-control close-message"
-                    onclick="closeEnvelope()">
-                ✖ Close
-            </button>
-
-        </div>
-    </div>
-</div>
-
-<!-- ALLEN PROFILE MODAL -->
-
-<div class="profile-overlay" id="profileOverlay" aria-hidden="true">
-
-    <section class="profile-panel"
-             role="dialog"
-             aria-modal="true"
-             aria-labelledby="profileTitle">
-
-        <button class="profile-close"
-                type="button"
-                onclick="closeMemberProfile()"
-                aria-label="Close profile">
-            &times;
-        </button>
-
-        <div class="profile-heading">
-
-            <div class="profile-kicker">
-                ECE 1A • THE ENGINEERING COLLECTIVE
-            </div>
-
-            <h2 id="profileTitle">
-                MEET ALLEN CRIS CABUCOS
-            </h2>
-
-        </div>
-
-        <form id="profileForm" onsubmit="saveMemberProfile(event)">
-
-            <!-- PROFILE PICTURE -->
-
-            <div class="profile-photo-wrap">
-
-                <div class="profile-photo" id="profilePhotoPreview">
-                    AC
-                </div>
-
-                <label class="photo-upload">
-                    Upload profile picture
-
-                    <input
-                        id="profilePhotoInput"
-                        type="file"
-                        accept="image/*"
-                        onchange="previewMemberPhoto(event)"
-                    >
-                </label>
-
-            </div>
-
-            <!-- PROFILE INFORMATION -->
-
-            <div class="profile-fields">
-
-                <div class="profile-field full">
-                    <label for="profileName">Full Name</label>
-
-                    <input
-                        id="profileName"
-                        type="text"
-                        value="Allen Cris Cabucos"
-                        required
-                    >
-                </div>
-
-                <div class="profile-field">
-                    <label for="profileHobby">
-                        Hobby / Interests
-                    </label>
-
-                    <input
-                        id="profileHobby"
-                        type="text"
-                        value="Side hustling and just wandering around"
-                    >
-                </div>
-
-                <div class="profile-field">
-                    <label for="profilePersonality">
-                        Personality
-                    </label>
-
-                    <input
-                        id="profilePersonality"
-                        type="text"
-                        value="Friendly"
-                    >
-                </div>
-
-                <div class="profile-field full">
-                    <label for="profileFunFact">About Me</label>
-
-                    <textarea
-                        id="profileFunFact"
-                        placeholder="Write a short personal description..."
-                    ></textarea>
-                </div>
-
-                <div class="profile-field full">
-                    <label for="profileEngineering">
-                        Engineering Interests / Goals
-                    </label>
-
-                    <textarea
-                        id="profileEngineering"
-                        placeholder="What interests you about electronics engineering?"
-                    ></textarea>
-                </div>
-
-            </div>
-
-            <!-- PROFILE BUTTONS -->
-
-            <div class="profile-actions">
-
-                <button class="profile-action profile-save"
-                        type="submit">
-                    Save Profile
-                </button>
-
-                <button class="profile-action profile-cancel"
-                        type="button"
-                        onclick="closeMemberProfile()">
-                    Close
-                </button>
-
-            </div>
-
-            <p class="profile-hint">
-                Your profile and photo are saved in this browser only.
-            </p>
-
-        </form>
-    </section>
-</div>
-
+<!-- =========================================
+     JAVASCRIPT
+========================================= -->
 <script>
 
-/* PARTICLES */
-
-const particles = document.getElementById("particles");
+/* =========================================
+   BACKGROUND PARTICLES
+========================================= */
+const particlesContainer = document.getElementById("particles");
 
 for (let i = 0; i < 45; i++) {
-
     const particle = document.createElement("div");
 
-    particle.classList.add("particle");
-
+    particle.className = "particle";
     particle.style.left = Math.random() * 100 + "%";
+    particle.style.animationDuration = (7 + Math.random() * 12) + "s";
+    particle.style.animationDelay = Math.random() * 10 + "s";
 
-    particle.style.animationDuration =
-        (5 + Math.random() * 10) + "s";
-
-    particle.style.animationDelay =
-        Math.random() * 8 + "s";
-
-    particle.style.width =
-        (2 + Math.random() * 5) + "px";
-
-    particle.style.height = particle.style.width;
-
-    particles.appendChild(particle);
+    particlesContainer.appendChild(particle);
 }
 
-/* THEME SWITCH */
-
-function changeTheme() {
-
-    document.body.classList.toggle("light");
-
-    const isLight = document.body.classList.contains("light");
-
-    alert(
-        isLight
-        ? "☀️ Light mode activated!"
-        : "🌙 Dark mode activated!"
-    );
+/* =========================================
+   THEME SWITCHER
+========================================= */
+function toggleTheme() {
+    document.body.classList.toggle("light-mode");
 }
 
-/* MOTIVATIONAL QUOTES */
+/* =========================================
+   MEMBER INFORMATION
+========================================= */
+const members = {
+    allen: {
+        name: "Allen Cris Cabucos",
+        initials: "AC"
+    },
 
-const quotes = [
+    javil: {
+        name: "Javil",
+        initials: "J"
+    },
 
-    "Success is built one problem solved at a time.",
-    "Dream big. Study hard. Build the future.",
-    "The difficult roads lead to the greatest destinations.",
-    "We are not just students. We are future engineers.",
-    "Electricity powers the world. Our ambition powers our future.",
-    "One batch. One goal. Unlimited potential.",
-    "Never stop learning, never stop building.",
-    "Today we study. Tomorrow we engineer the future.",
-    "Your struggles today are building your strength for tomorrow.",
-    "You don't need to be perfect. You just need to keep improving.",
-    "Every circuit starts with an idea. Every great engineer starts with a dream.",
-    "The best way to predict your future is to build it.",
-    "Small progress is still progress. Keep going.",
-    "Don't let difficult subjects convince you that you're incapable.",
-    "You belong in this field. Keep learning and keep growing.",
-    "Great things take time. Trust your process.",
-    "Be curious. Be brave. Be the engineer you dreamed of becoming.",
-    "Failure is not the end of your journey. It's part of your learning.",
-    "Your future self will thank you for not giving up today.",
-    "Keep showing up. Your hard work will eventually speak for itself.",
-    "You can do difficult things, one step at a time.",
-    "Behind every successful engineer is a student who refused to quit.",
-    "Learn it. Build it. Improve it. Repeat.",
-    "Your potential is greater than your doubts.",
-    "Six minds, one dream, and a future full of possibilities.",
-    "The world needs the ideas you haven't created yet.",
-    "Stay focused. Stay humble. Keep moving forward.",
-    "One day, the things you're struggling with today will become your strengths.",
-    "Work hard in silence. Let your achievements make the noise.",
-    "Engineering is not about knowing everything. It's about never stopping to learn."
+    briobo: {
+        name: "Briobo",
+        initials: "B"
+    },
 
-];
+    laguardia: {
+        name: "Laguardia",
+        initials: "L"
+    },
 
-let previousQuoteIndex = -1;
+    flores: {
+        name: "Flores",
+        initials: "F"
+    },
 
-function getRandomQuote() {
-
-    let randomIndex;
-
-    do {
-        randomIndex = Math.floor(Math.random() * quotes.length);
+    moreno: {
+        name: "Moreno",
+        initials: "M"
     }
-    while (randomIndex === previousQuoteIndex);
-
-    previousQuoteIndex = randomIndex;
-
-    return quotes[randomIndex];
-}
-
-/* OPEN ENVELOPE */
-
-function openEnvelope() {
-
-    const overlay = document.getElementById("envelopeOverlay");
-
-    overlay.classList.add("show");
-
-    document.getElementById("envelope")
-        .classList.remove("open");
-
-    overlay.classList.remove("opened");
-
-    document.getElementById("tapText").style.display = "block";
-
-    document.getElementById("tapText").textContent =
-        "✨ Tap the envelope to open your message ✨";
-
-    document.getElementById("letterQuote").textContent =
-        getRandomQuote();
-}
-
-/* OPEN LETTER */
-
-function openLetter() {
-
-    const envelope = document.getElementById("envelope");
-
-    const overlay = document.getElementById("envelopeOverlay");
-
-    if (envelope.classList.contains("open")) {
-        return;
-    }
-
-    envelope.classList.add("open");
-
-    overlay.classList.add("opened");
-
-    document.getElementById("tapText").textContent =
-        "💙 A little reminder to keep going.";
-}
-
-/* ANOTHER MESSAGE */
-
-function newMessage() {
-
-    const envelope = document.getElementById("envelope");
-
-    const quoteElement = document.getElementById("letterQuote");
-
-    if (!envelope.classList.contains("open")) {
-        openLetter();
-    }
-
-    quoteElement.style.opacity = "0";
-
-    setTimeout(() => {
-
-        quoteElement.textContent = getRandomQuote();
-
-        quoteElement.style.opacity = "1";
-
-    }, 250);
-}
-
-/* CLOSE ENVELOPE */
-
-function closeEnvelope() {
-
-    const overlay = document.getElementById("envelopeOverlay");
-
-    const envelope = document.getElementById("envelope");
-
-    envelope.classList.remove("open");
-
-    overlay.classList.remove("opened");
-
-    overlay.classList.remove("show");
-}
-
-/* CLICK OUTSIDE ENVELOPE */
-
-document.getElementById("envelopeOverlay")
-.addEventListener("click", function(e) {
-
-    if (e.target === this) {
-        closeEnvelope();
-    }
-
-});
-
-/* ALLEN PROFILE */
-
-/* Only Allen's name opens a profile. */
-
-function memberClick() {
-    openCabucosProfile();
-}
-
-/* DEFAULT PROFILE INFORMATION */
-
-const defaultProfile = {
-
-    name: "Allen Cris Cabucos",
-
-    hobby: "Side hustling and just wandering around",
-
-    personality: "Friendly",
-
-    about: "",
-
-    engineering: "",
-
-    photo: ""
-
 };
 
-/* LOAD SAVED PROFILE */
+let currentMember = null;
+let currentImage = null;
 
-let memberProfile = { ...defaultProfile };
+/* =========================================
+   OPEN PROFILE
+========================================= */
+function openProfile(memberId) {
+    currentMember = memberId;
 
-try {
+    const member = members[memberId];
 
-    const savedProfile = localStorage.getItem("cabucosProfile");
+    document.getElementById("profileModal").classList.add("active");
 
-    if (savedProfile) {
+    loadProfile(memberId);
 
-        memberProfile = {
-            ...defaultProfile,
-            ...JSON.parse(savedProfile)
-        };
+    document.getElementById("profileImage").value = "";
+}
 
-        // Correct previously saved incorrect spelling.
-        if (memberProfile.name.trim().toLowerCase() ===
-            "akllen cris cabucos") {
+/* =========================================
+   LOAD PROFILE
+========================================= */
+function loadProfile(memberId) {
+    const member = members[memberId];
 
-            memberProfile.name = defaultProfile.name;
+    const savedData = localStorage.getItem("ece1aProfile_" + memberId);
 
-            localStorage.setItem(
-                "cabucosProfile",
-                JSON.stringify(memberProfile)
-            );
+    let data = {};
+
+    if (savedData) {
+        try {
+            data = JSON.parse(savedData);
+        } catch (error) {
+            data = {};
         }
     }
 
-} catch (error) {
+    document.getElementById("modalTitle").textContent =
+        data.name || member.name;
 
-    console.error("Could not load profile:", error);
+    document.getElementById("memberName").value =
+        data.name || member.name;
 
+    document.getElementById("memberHobby").value =
+        data.hobby || "";
+
+    document.getElementById("memberPersonality").value =
+        data.personality || "";
+
+    document.getElementById("memberPictureDescription").value =
+        data.pictureDescription || "";
+
+    document.getElementById("memberAbout").value =
+        data.about || "";
+
+    document.getElementById("memberGoals").value =
+        data.goals || "";
+
+    currentImage = data.image || null;
+
+    updateProfilePicture(currentImage, data.initials || member.initials);
 }
 
-let pendingPhoto = "";
-
-/* OPEN ALLEN PROFILE */
-
-function openCabucosProfile() {
-
-    document.getElementById("profileName").value =
-        memberProfile.name;
-
-    document.getElementById("profileHobby").value =
-        memberProfile.hobby;
-
-    document.getElementById("profilePersonality").value =
-        memberProfile.personality;
-
-    document.getElementById("profileFunFact").value =
-        memberProfile.about;
-
-    document.getElementById("profileEngineering").value =
-        memberProfile.engineering;
-
-    document.getElementById("profilePhotoInput").value = "";
-
-    pendingPhoto = memberProfile.photo || "";
-
-    renderProfilePhoto(pendingPhoto, memberProfile.name);
-
-    document.getElementById("profileTitle").textContent =
-        "MEET " + memberProfile.name.toUpperCase();
-
-    document.getElementById("profileOverlay").classList.add("show");
-
-    document.getElementById("profileOverlay").setAttribute(
-        "aria-hidden",
-        "false"
-    );
-}
-
-/* DISPLAY PROFILE PICTURE */
-
-function renderProfilePhoto(photo, name) {
-
-    const preview = document.getElementById("profilePhotoPreview");
-
-    preview.innerHTML = "";
-
-    if (photo) {
-
-        const image = document.createElement("img");
-
-        image.src = photo;
-
-        image.alt = "Profile picture of " + name;
-
-        preview.appendChild(image);
-
-    } else {
-
-        preview.textContent = name
-            .trim()
-            .split(/\s+/)
-            .slice(0, 2)
-            .map(part => part[0] || "")
-            .join("")
-            .toUpperCase();
-    }
-}
-
-/* UPLOAD PROFILE PICTURE */
-
-function previewMemberPhoto(event) {
-
+/* =========================================
+   PROFILE IMAGE PREVIEW
+========================================= */
+document.getElementById("profileImage").addEventListener("change", function(event) {
     const file = event.target.files[0];
 
     if (!file) return;
 
     if (!file.type.startsWith("image/")) {
-
-        alert("Please choose an image file.");
-
-        event.target.value = "";
-
+        alert("Please select a valid image file.");
+        this.value = "";
         return;
     }
 
     if (file.size > 3 * 1024 * 1024) {
-
-        alert("Please choose a photo smaller than 3 MB.");
-
-        event.target.value = "";
-
+        alert("Image is too large. Please choose an image under 3MB.");
+        this.value = "";
         return;
     }
 
     const reader = new FileReader();
 
-    reader.onload = function() {
+    reader.onload = function(e) {
+        currentImage = e.target.result;
 
-        pendingPhoto = reader.result;
+        const member = members[currentMember];
 
-        renderProfilePhoto(
-            pendingPhoto,
-            document.getElementById("profileName").value
-        );
+        updateProfilePicture(currentImage, member.initials);
     };
 
     reader.readAsDataURL(file);
+});
+
+/* =========================================
+   UPDATE PROFILE PICTURE
+========================================= */
+function updateProfilePicture(image, initials) {
+    const picture = document.getElementById("profilePicture");
+
+    if (image) {
+        picture.innerHTML = "";
+
+        const img = document.createElement("img");
+        img.src = image;
+        img.alt = "Member profile picture";
+
+        picture.appendChild(img);
+    } else {
+        picture.innerHTML = "";
+
+        const span = document.createElement("span");
+        span.textContent = initials;
+
+        picture.appendChild(span);
+    }
 }
 
-/* SAVE PROFILE */
+/* =========================================
+   SAVE PROFILE
+========================================= */
+function saveProfile() {
+    if (!currentMember) return;
 
-function saveMemberProfile(event) {
+    const member = members[currentMember];
 
-    event.preventDefault();
+    const name =
+        document.getElementById("memberName").value.trim();
 
-    memberProfile = {
+    if (!name) {
+        alert("Please enter your name before saving.");
+        return;
+    }
 
-        name: document.getElementById("profileName").value.trim(),
+    const profileData = {
+        name: name,
 
-        hobby: document.getElementById("profileHobby").value.trim(),
+        hobby:
+            document.getElementById("memberHobby").value,
 
-        personality: document.getElementById("profilePersonality").value.trim(),
+        personality:
+            document.getElementById("memberPersonality").value,
 
-        about: document.getElementById("profileFunFact").value.trim(),
+        pictureDescription:
+            document.getElementById("memberPictureDescription").value,
 
-        engineering: document.getElementById("profileEngineering").value.trim(),
+        about:
+            document.getElementById("memberAbout").value,
 
-        photo: pendingPhoto
+        goals:
+            document.getElementById("memberGoals").value,
 
+        image: currentImage,
+
+        initials: member.initials
     };
 
     try {
-
         localStorage.setItem(
-            "cabucosProfile",
-            JSON.stringify(memberProfile)
+            "ece1aProfile_" + currentMember,
+            JSON.stringify(profileData)
         );
-
-        document.querySelector(".profile-member").textContent =
-            memberProfile.name;
-
-        document.getElementById("profileTitle").textContent =
-            "MEET " + memberProfile.name.toUpperCase();
-
-        alert("Allen's profile saved successfully! 💙");
-
-        closeMemberProfile();
-
     } catch (error) {
+        alert("Unable to save. The image may be too large for browser storage.");
+        return;
+    }
 
-        alert(
-            "Could not save your profile. Try using a smaller photo."
-        );
+    document.getElementById("modalTitle").textContent = name;
+
+    document.getElementById("name-" + currentMember).textContent = name;
+
+    updateMemberAvatar(currentMember, profileData);
+
+    alert("Profile saved successfully!");
+
+    closeProfile();
+}
+
+/* =========================================
+   UPDATE MEMBER CARD
+========================================= */
+function updateMemberAvatar(memberId, data) {
+    const avatar = document.getElementById("avatar-" + memberId);
+
+    if (data.image) {
+        avatar.innerHTML = "";
+
+        const img = document.createElement("img");
+        img.src = data.image;
+        img.alt = "Member profile picture";
+
+        avatar.appendChild(img);
+    } else {
+        avatar.textContent = data.initials || members[memberId].initials;
     }
 }
 
-/* CLOSE PROFILE */
+/* =========================================
+   LOAD ALL SAVED MEMBER PROFILES
+========================================= */
+function loadAllProfiles() {
+    Object.keys(members).forEach(function(memberId) {
+        const savedData = localStorage.getItem("ece1aProfile_" + memberId);
 
-function closeMemberProfile() {
+        if (!savedData) return;
 
-    const overlay = document.getElementById("profileOverlay");
+        try {
+            const data = JSON.parse(savedData);
 
-    overlay.classList.remove("show");
+            if (data.name) {
+                document.getElementById("name-" + memberId).textContent =
+                    data.name;
+            }
 
-    overlay.setAttribute("aria-hidden", "true");
-}
+            updateMemberAvatar(memberId, data);
 
-/* CLICK OUTSIDE PROFILE */
-
-document.getElementById("profileOverlay")
-.addEventListener("click", function(event) {
-
-    if (event.target === this) {
-        closeMemberProfile();
-    }
-
-});
-
-/* ESCAPE KEY */
-
-document.addEventListener("keydown", function(event) {
-
-    if (event.key === "Escape") {
-
-        closeEnvelope();
-
-        closeMemberProfile();
-    }
-
-});
-
-/* EXPLORE BUTTON */
-
-function explore() {
-
-    document.getElementById("explore").scrollIntoView({
-        behavior: "smooth"
+        } catch (error) {
+            console.error("Could not load profile:", memberId);
+        }
     });
 }
 
-/* BUTTON CLICK FEEDBACK */
+/* =========================================
+   CLOSE PROFILE
+========================================= */
+function closeProfile() {
+    document.getElementById("profileModal").classList.remove("active");
 
-document.querySelectorAll("button").forEach(button => {
+    currentMember = null;
+    currentImage = null;
+}
 
-    button.addEventListener("click", function() {
+function closeOutside(event) {
+    if (event.target.id === "profileModal") {
+        closeProfile();
+    }
+}
 
-        this.style.transform = "scale(0.95)";
+/* =========================================
+   MOTIVATIONAL QUOTES
+========================================= */
+const quotes = [
+    "Great engineers are built through patience, practice, and persistence.",
 
-        setTimeout(() => {
+    "Every complex problem is an opportunity to learn something new.",
 
-            this.style.transform = "";
+    "Your journey may be difficult, but every step brings you closer to your goals.",
 
-        }, 150);
+    "Do not be afraid of difficult equations. Every solution starts with an attempt.",
 
-    });
+    "Success is not built in one day. It is built through consistent effort.",
 
-});
+    "Keep learning, keep creating, and keep believing in your potential.",
 
-/* LOAD SAVED NAME ON PAGE START */
+    "The future belongs to those who are willing to build it.",
 
-document.querySelector(".profile-member").textContent =
-    memberProfile.name;
+    "Small progress is still progress. Keep moving forward.",
+
+    "Mistakes are part of the process. Learn from them and improve.",
+
+    "Think critically, work collaboratively, and never stop exploring."
+];
+
+let previousQuote = -1;
+
+function newQuote() {
+    const envelope = document.getElementById("envelope");
+    const quoteElement = document.getElementById("quote");
+
+    let randomIndex;
+
+    do {
+        randomIndex = Math.floor(Math.random() * quotes.length);
+    } while (randomIndex === previousQuote && quotes.length > 1);
+
+    previousQuote = randomIndex;
+
+    envelope.classList.add("open");
+
+    quoteElement.classList.remove("show");
+
+    setTimeout(function() {
+        quoteElement.textContent = quotes[randomIndex];
+        quoteElement.classList.add("show");
+    }, 250);
+}
+
+/* =========================================
+   INITIALIZE WEBSITE
+========================================= */
+loadAllProfiles();
 
 </script>
 
