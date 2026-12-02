@@ -4,84 +4,54 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>ECE 1A | The Engineering Collective</title>
-<meta name="description" content="ECE 1A Batch 2026-2027 — Connected by Curiosity. Driven by Innovation.">
+<title>ECE 1A | Engineering Chemistry Compiler</title>
 
 <style>
-/* =========================================
-   GENERAL SETTINGS
-========================================= */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
+:root {
+    --bg: #071426;
+    --card: rgba(255,255,255,0.07);
+    --text: #ffffff;
+    --muted: #b8c7d9;
+    --blue: #4da8ff;
+    --purple: #7958ed;
+    --border: rgba(77,168,255,.2);
+    --green: #43d69b;
+    --red: #ff7373;
+}
+
+body.light-mode {
+    --bg: #edf4fc;
+    --card: rgba(255,255,255,.9);
+    --text: #10243d;
+    --muted: #52657d;
+    --border: rgba(30,90,160,.2);
 }
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background: #071426;
-    color: #ffffff;
-    overflow-x: hidden;
-    transition: background 0.4s, color 0.4s;
-}
-
-:root {
-    --primary: #4da8ff;
-    --secondary: #7c5cff;
-    --background: #071426;
-    --card: rgba(255,255,255,0.07);
-    --text: #ffffff;
-    --muted: #b8c7d9;
-}
-
-body.light-mode {
-    --background: #eef4fc;
-    --card: rgba(255,255,255,0.85);
-    --text: #10243d;
-    --muted: #52657d;
-    background: var(--background);
+    background: var(--bg);
     color: var(--text);
+    transition: background .3s, color .3s;
+    overflow-x: hidden;
 }
 
-body.light-mode .navbar {
-    background: rgba(238,244,252,0.9);
+button, input, select {
+    font: inherit;
 }
 
-body.light-mode .nav-links a {
-    color: #10243d;
-}
+/* BACKGROUND PARTICLES */
 
-body.light-mode .hero p,
-body.light-mode .section-subtitle {
-    color: #52657d;
-}
-
-body.light-mode .member-card,
-body.light-mode .journey-card,
-body.light-mode .motivation-box,
-body.light-mode .profile-content {
-    color: #10243d;
-}
-
-body.light-mode .member-card p,
-body.light-mode .journey-card p,
-body.light-mode .profile-content p {
-    color: #52657d;
-}
-
-/* =========================================
-   BACKGROUND PARTICLES
-========================================= */
 #particles {
     position: fixed;
     inset: 0;
-    pointer-events: none;
     overflow: hidden;
+    pointer-events: none;
     z-index: -1;
 }
 
@@ -89,9 +59,8 @@ body.light-mode .profile-content p {
     position: absolute;
     width: 3px;
     height: 3px;
-    background: #4da8ff;
+    background: var(--blue);
     border-radius: 50%;
-    opacity: 0.5;
     animation: float 12s linear infinite;
 }
 
@@ -101,7 +70,7 @@ body.light-mode .profile-content p {
         opacity: 0;
     }
     20% {
-        opacity: 0.6;
+        opacity: .6;
     }
     100% {
         transform: translateY(-10vh);
@@ -109,63 +78,64 @@ body.light-mode .profile-content p {
     }
 }
 
-/* =========================================
-   NAVIGATION
-========================================= */
+/* NAVIGATION */
+
 .navbar {
+    position: fixed;
+    top: 0;
     width: 100%;
-    padding: 20px 8%;
+    z-index: 100;
+    padding: 18px 8%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 100;
-    background: rgba(7,20,38,0.85);
+    background: rgba(7,20,38,.9);
     backdrop-filter: blur(15px);
-    border-bottom: 1px solid rgba(255,255,255,0.08);
+    border-bottom: 1px solid var(--border);
+}
+
+body.light-mode .navbar {
+    background: rgba(237,244,252,.92);
 }
 
 .logo {
-    font-size: 21px;
-    font-weight: bold;
+    font-size: 20px;
+    font-weight: 800;
     letter-spacing: 2px;
-    color: var(--primary);
+    color: var(--blue);
 }
 
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 25px;
+    gap: 22px;
 }
 
 .nav-links a {
     text-decoration: none;
-    color: white;
-    font-size: 14px;
-    transition: 0.3s;
+    color: var(--text);
+    font-size: 13px;
+    transition: .3s;
 }
 
 .nav-links a:hover {
-    color: var(--primary);
+    color: var(--blue);
 }
 
 .theme-button {
-    border: 1px solid var(--primary);
-    background: transparent;
-    color: var(--text);
-    padding: 8px 13px;
+    padding: 8px 12px;
+    border: 1px solid var(--blue);
     border-radius: 20px;
+    color: var(--text);
+    background: transparent;
     cursor: pointer;
 }
 
-/* =========================================
-   HERO SECTION
-========================================= */
+/* HERO */
+
 .hero {
-    min-height: 100vh;
-    padding: 140px 8% 80px;
+    min-height: 90vh;
+    padding: 150px 8% 80px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -174,400 +144,385 @@ body.light-mode .profile-content p {
 }
 
 .hero-label {
-    color: var(--primary);
+    color: var(--blue);
     letter-spacing: 4px;
     font-size: 13px;
     margin-bottom: 20px;
 }
 
 .hero h1 {
-    font-size: clamp(40px, 7vw, 85px);
+    font-size: clamp(38px, 7vw, 82px);
     line-height: 1.1;
-    margin-bottom: 20px;
-    font-weight: 800;
+    margin-bottom: 22px;
 }
 
 .hero h1 span {
-    background: linear-gradient(90deg, #4da8ff, #9d7cff);
-    -webkit-background-clip: text;
+    background: linear-gradient(90deg,#4da8ff,#a17cff);
+    background-clip: text;
     color: transparent;
 }
 
 .hero p {
-    max-width: 650px;
+    max-width: 680px;
     color: var(--muted);
     line-height: 1.8;
-    font-size: 17px;
     margin-bottom: 30px;
 }
 
-.main-button {
-    padding: 14px 30px;
+.primary-button {
+    display: inline-block;
+    padding: 14px 26px;
     border: none;
     border-radius: 30px;
-    background: linear-gradient(90deg, #287dd5, #7555e8);
+    background: linear-gradient(90deg,#287dd5,#7958ed);
     color: white;
     font-weight: bold;
-    cursor: pointer;
     text-decoration: none;
-    transition: 0.3s;
+    cursor: pointer;
+    transition: .3s;
 }
 
-.main-button:hover {
+.primary-button:hover {
     transform: translateY(-4px);
-    box-shadow: 0 8px 30px rgba(77,168,255,0.3);
+    box-shadow: 0 8px 30px rgba(77,168,255,.25);
 }
 
-/* =========================================
-   SECTION SETTINGS
-========================================= */
+/* SECTIONS */
+
 section {
-    padding: 90px 8%;
+    padding: 80px 8%;
 }
 
 .section-title {
     text-align: center;
-    font-size: clamp(28px, 4vw, 45px);
+    font-size: clamp(28px,4vw,43px);
     margin-bottom: 15px;
 }
 
 .section-title span {
-    color: var(--primary);
+    color: var(--blue);
 }
 
 .section-subtitle {
     text-align: center;
     color: var(--muted);
-    max-width: 650px;
-    margin: 0 auto 50px;
+    max-width: 680px;
     line-height: 1.7;
+    margin: 0 auto 40px;
 }
 
-/* =========================================
-   MEMBER PROFILES
-========================================= */
-.members-grid {
+/* DASHBOARD */
+
+.dashboard {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 25px;
+    grid-template-columns: repeat(auto-fit,minmax(170px,1fr));
+    gap: 18px;
 }
 
-.member-card {
+.stat-card {
     background: var(--card);
-    border: 1px solid rgba(77,168,255,0.18);
-    border-radius: 18px;
-    padding: 30px 20px;
-    text-align: center;
-    cursor: pointer;
-    transition: 0.35s;
-    backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 25px;
+    transition: .3s;
 }
 
-.member-card:hover {
-    transform: translateY(-10px);
-    border-color: var(--primary);
-    box-shadow: 0 12px 35px rgba(77,168,255,0.15);
+.stat-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--blue);
 }
 
-.member-avatar {
-    width: 95px;
-    height: 95px;
-    margin: 0 auto 20px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #287dd5, #7555e8);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 30px;
-    font-weight: bold;
-    overflow: hidden;
-    border: 3px solid rgba(77,168,255,0.5);
-}
-
-.member-avatar img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.member-card h3 {
+.stat-card h2 {
+    color: var(--blue);
+    font-size: 32px;
     margin-bottom: 8px;
-    font-size: 19px;
 }
 
-.member-card p {
+.stat-card p {
     color: var(--muted);
     font-size: 13px;
 }
 
-/* =========================================
-   JOURNEY CARDS
-========================================= */
-.journey-grid {
+/* TOPIC CARDS */
+
+.topic-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 25px;
+    grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+    gap: 20px;
 }
 
-.journey-card {
+.topic-card {
+    padding: 25px;
     background: var(--card);
-    border: 1px solid rgba(77,168,255,0.15);
-    padding: 30px;
-    border-radius: 18px;
-    transition: 0.3s;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    transition: .3s;
+    cursor: pointer;
 }
 
-.journey-card:hover {
-    transform: translateY(-7px);
-    border-color: var(--primary);
+.topic-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--blue);
 }
 
-.journey-icon {
-    font-size: 35px;
-    margin-bottom: 18px;
+.topic-icon {
+    font-size: 34px;
+    margin-bottom: 15px;
 }
 
-.journey-card h3 {
-    margin-bottom: 12px;
+.topic-card h3 {
+    margin-bottom: 10px;
 }
 
-.journey-card p {
+.topic-card p {
     color: var(--muted);
-    line-height: 1.7;
-    font-size: 14px;
+    line-height: 1.6;
+    font-size: 13px;
 }
 
-/* =========================================
-   MOTIVATION ENVELOPE
-========================================= */
-.motivation-section {
-    text-align: center;
-}
+/* COMPILER */
 
-.motivation-box {
-    max-width: 600px;
+.compiler-container {
+    max-width: 950px;
     margin: auto;
-    padding: 35px;
-    border-radius: 20px;
+    padding: 30px;
     background: var(--card);
-    border: 1px solid rgba(77,168,255,0.2);
-}
-
-.envelope {
-    width: 150px;
-    height: 100px;
-    margin: 25px auto;
-    position: relative;
-    background: #287dd5;
-    cursor: pointer;
-    border-radius: 5px;
-    transition: 0.4s;
-}
-
-.envelope::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    border-left: 75px solid transparent;
-    border-right: 75px solid transparent;
-    border-top: 60px solid #6eb8ff;
-    transform-origin: top;
-    transition: 0.5s;
-    z-index: 2;
-}
-
-.envelope.open::before {
-    transform: rotateX(180deg);
-}
-
-.envelope::after {
-    content: "✉";
-    position: absolute;
-    font-size: 35px;
-    color: white;
-    top: 32px;
-    left: 58px;
-}
-
-.quote {
-    min-height: 55px;
-    line-height: 1.7;
-    color: var(--muted);
-    margin: 20px 0;
-    opacity: 0;
-    transition: opacity 0.5s;
-}
-
-.quote.show {
-    opacity: 1;
-}
-
-/* =========================================
-   PROFILE MODAL
-========================================= */
-.profile-modal {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.8);
-    backdrop-filter: blur(8px);
-    z-index: 999;
-    display: none;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-}
-
-.profile-modal.active {
-    display: flex;
-}
-
-.profile-content {
-    width: 100%;
-    max-width: 650px;
-    max-height: 90vh;
-    overflow-y: auto;
-    background: #10243d;
-    border: 1px solid rgba(77,168,255,0.4);
+    border: 1px solid var(--border);
     border-radius: 20px;
-    padding: 35px;
-    position: relative;
-    animation: modalOpen 0.3s ease;
 }
 
-@keyframes modalOpen {
-    from {
-        opacity: 0;
-        transform: translateY(20px) scale(0.97);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-.close-modal {
-    position: absolute;
-    right: 20px;
-    top: 15px;
-    background: none;
-    border: none;
-    color: white;
-    font-size: 28px;
-    cursor: pointer;
-}
-
-.profile-content h2 {
-    color: #4da8ff;
-    margin-bottom: 8px;
-}
-
-.profile-description {
-    color: #b8c7d9;
-    font-size: 13px;
+.compiler-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
     margin-bottom: 25px;
 }
 
-.profile-picture {
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    margin: 15px auto;
-    background: linear-gradient(135deg, #287dd5, #7555e8);
-    overflow: hidden;
+.compiler-header h3 {
+    color: var(--blue);
+}
+
+.compiler-status {
+    color: var(--green);
+    font-size: 11px;
+    padding: 8px 13px;
+    background: rgba(67,214,155,.1);
+    border-radius: 20px;
+}
+
+.field-label {
+    display: block;
+    color: var(--blue);
+    font-weight: bold;
+    font-size: 12px;
+    margin: 18px 0 9px;
+}
+
+select, input {
+    width: 100%;
+    padding: 13px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+}
+
+select option {
+    background: var(--bg);
+    color: var(--text);
+}
+
+select:focus, input:focus {
+    border-color: var(--blue);
+}
+
+.problem-box {
+    margin-top: 25px;
+    padding: 25px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.problem-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.problem-number {
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.difficulty {
+    font-size: 11px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: rgba(121,88,237,.15);
+    color: #b9a6ff;
+}
+
+.problem-box h2 {
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.problem-text {
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.formula-hint {
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(77,168,255,.08);
+    border-left: 3px solid var(--blue);
+    border-radius: 5px;
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+.answer-options {
+    display: grid;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.answer-option {
     display: flex;
     align-items: center;
-    justify-content: center;
-    font-size: 35px;
-    border: 3px solid #4da8ff;
-}
-
-.profile-picture img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.profile-content label {
-    display: block;
-    margin: 18px 0 7px;
-    color: #9fcfff;
-    font-size: 13px;
-    font-weight: bold;
-}
-
-.profile-content input,
-.profile-content textarea {
-    width: 100%;
-    padding: 12px;
-    border-radius: 8px;
-    border: 1px solid rgba(77,168,255,0.3);
-    background: #071426;
-    color: white;
-    outline: none;
-    font-family: inherit;
-}
-
-.profile-content textarea {
-    min-height: 85px;
-    resize: vertical;
-}
-
-.profile-content input:focus,
-.profile-content textarea:focus {
-    border-color: #4da8ff;
-}
-
-.profile-content input[type="file"] {
-    padding: 9px;
-}
-
-.profile-save {
-    width: 100%;
-    margin-top: 25px;
-    padding: 13px;
-    border: none;
-    border-radius: 8px;
-    background: linear-gradient(90deg, #287dd5, #7555e8);
-    color: white;
-    font-weight: bold;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
     cursor: pointer;
+    transition: .2s;
+    color: var(--text);
 }
 
-.profile-save:hover {
-    opacity: 0.85;
+.answer-option:hover {
+    border-color: var(--blue);
+    background: rgba(77,168,255,.07);
 }
 
-.profile-note {
-    color: #a9bed4;
-    font-size: 12px;
-    line-height: 1.6;
-    margin-top: 12px;
+.answer-option input {
+    width: auto;
+    accent-color: var(--blue);
 }
 
-/* =========================================
-   FOOTER
-========================================= */
+.answer-option.correct {
+    border-color: var(--green);
+    background: rgba(67,214,155,.1);
+}
+
+.answer-option.wrong {
+    border-color: var(--red);
+    background: rgba(255,115,115,.1);
+}
+
+.action-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.secondary-button {
+    padding: 12px 20px;
+    border: 1px solid var(--blue);
+    color: var(--blue);
+    background: transparent;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.secondary-button:hover {
+    background: var(--blue);
+    color: white;
+}
+
+.result-box {
+    display: none;
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 12px;
+    line-height: 1.8;
+}
+
+.result-box.correct-result {
+    display: block;
+    border: 1px solid var(--green);
+    background: rgba(67,214,155,.08);
+}
+
+.result-box.wrong-result {
+    display: block;
+    border: 1px solid var(--red);
+    background: rgba(255,115,115,.08);
+}
+
+.result-box h3 {
+    margin-bottom: 10px;
+}
+
+.solution-steps {
+    margin-top: 15px;
+    padding: 15px;
+    background: rgba(77,168,255,.07);
+    border-radius: 8px;
+    color: var(--muted);
+    white-space: pre-line;
+}
+
+/* PROGRESS */
+
+.progress-track {
+    height: 10px;
+    background: var(--bg);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg,#287dd5,#7958ed);
+    transition: .4s;
+}
+
+/* FOOTER */
+
 footer {
     text-align: center;
     padding: 35px 8%;
-    border-top: 1px solid rgba(255,255,255,0.1);
+    border-top: 1px solid var(--border);
     color: var(--muted);
     font-size: 13px;
 }
 
 footer span {
-    color: var(--primary);
+    color: var(--blue);
 }
 
-/* =========================================
-   RESPONSIVE DESIGN
-========================================= */
-@media (max-width: 700px) {
+/* RESPONSIVE */
+
+@media(max-width:700px) {
     .navbar {
         padding: 15px 5%;
         flex-wrap: wrap;
-        gap: 15px;
+        gap: 12px;
     }
 
     .nav-links {
@@ -576,19 +531,23 @@ footer span {
     }
 
     .nav-links a {
-        font-size: 12px;
+        font-size: 11px;
     }
 
     .hero {
-        padding-top: 160px;
+        padding-top: 165px;
     }
 
     section {
-        padding: 70px 6%;
+        padding: 65px 6%;
     }
 
-    .profile-content {
-        padding: 25px 20px;
+    .compiler-container {
+        padding: 20px;
+    }
+
+    .problem-box {
+        padding: 18px;
     }
 }
 </style>
@@ -598,253 +557,261 @@ footer span {
 
 <div id="particles"></div>
 
-<!-- =========================================
-     NAVIGATION
-========================================= -->
+<!-- NAVIGATION -->
+
 <nav class="navbar">
     <div class="logo">ECE 1A</div>
 
     <div class="nav-links">
         <a href="#home">Home</a>
-        <a href="#members">Members</a>
-        <a href="#journey">Our Journey</a>
-        <a href="#motivation">Motivation</a>
+        <a href="#topics">Branches</a>
+        <a href="#compiler">Compiler</a>
+        <a href="#progress">Progress</a>
         <button class="theme-button" onclick="toggleTheme()">☀ / ☾</button>
     </div>
 </nav>
 
-<!-- =========================================
-     HERO
-========================================= -->
+<!-- HERO -->
+
 <header class="hero" id="home">
+
     <div class="hero-label">BATCH 2026–2027</div>
 
     <h1>
-        THE ENGINEERING<br>
-        <span>COLLECTIVE</span>
+        ENGINEERING<br>
+        <span>CHEMISTRY COMPILER</span>
     </h1>
 
     <p>
-        Connected by curiosity. Driven by innovation.
-        United by our passion for learning, creating,
-        and building a better future through engineering.
+        Learn, practice, and master the fundamentals of Engineering
+        Chemistry. Explore different branches of chemistry through
+        interactive questions, calculations, and step-by-step solutions.
     </p>
 
-    <a href="#members" class="main-button">EXPLORE OUR BATCH</a>
+    <a href="#compiler" class="primary-button">
+        START PRACTICING
+    </a>
+
 </header>
 
-<!-- =========================================
-     MEMBERS
-========================================= -->
-<section id="members">
-    <h2 class="section-title">MEET THE <span>COLLECTIVE</span></h2>
+<!-- DASHBOARD -->
+
+<section id="progress">
+
+    <h2 class="section-title">YOUR <span>PERFORMANCE</span></h2>
 
     <p class="section-subtitle">
-        Every great system is built by different components.
-        Get to know the individuals who make up ECE 1A.
-        Click a profile to view or edit its information.
+        Monitor your learning progress as you answer
+        Engineering Chemistry practice problems.
     </p>
 
-    <div class="members-grid">
+    <div class="dashboard">
 
-        <div class="member-card" onclick="openProfile('allen')">
-            <div class="member-avatar" id="avatar-allen">AC</div>
-            <h3 id="name-allen">Allen Cris Cabucos</h3>
-            <p>View Profile</p>
+        <div class="stat-card">
+            <h2 id="totalAnswered">0</h2>
+            <p>Questions Answered</p>
         </div>
 
-        <div class="member-card" onclick="openProfile('javil')">
-            <div class="member-avatar" id="avatar-javil">J</div>
-            <h3 id="name-javil">Javil</h3>
-            <p>View Profile</p>
+        <div class="stat-card">
+            <h2 id="correctAnswers">0</h2>
+            <p>Correct Answers</p>
         </div>
 
-        <div class="member-card" onclick="openProfile('briobo')">
-            <div class="member-avatar" id="avatar-briobo">B</div>
-            <h3 id="name-briobo">Briobo</h3>
-            <p>View Profile</p>
+        <div class="stat-card">
+            <h2 id="accuracy">0%</h2>
+            <p>Accuracy</p>
         </div>
 
-        <div class="member-card" onclick="openProfile('laguardia')">
-            <div class="member-avatar" id="avatar-laguardia">L</div>
-            <h3 id="name-laguardia">Laguardia</h3>
-            <p>View Profile</p>
-        </div>
-
-        <div class="member-card" onclick="openProfile('flores')">
-            <div class="member-avatar" id="avatar-flores">F</div>
-            <h3 id="name-flores">Flores</h3>
-            <p>View Profile</p>
-        </div>
-
-        <div class="member-card" onclick="openProfile('moreno')">
-            <div class="member-avatar" id="avatar-moreno">M</div>
-            <h3 id="name-moreno">Moreno</h3>
-            <p>View Profile</p>
+        <div class="stat-card">
+            <h2 id="remainingQuestions">40</h2>
+            <p>Practice Questions</p>
         </div>
 
     </div>
+
+    <div style="max-width:950px;margin:30px auto 0;">
+        <p style="color:var(--muted);font-size:13px;">
+            Overall accuracy
+        </p>
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </div>
+
 </section>
 
-<!-- =========================================
-     ENGINEERING JOURNEY
-========================================= -->
-<section id="journey">
-    <h2 class="section-title">OUR ENGINEERING <span>JOURNEY</span></h2>
+<!-- BRANCHES -->
+
+<section id="topics">
+
+    <h2 class="section-title">BRANCHES OF <span>CHEMISTRY</span></h2>
 
     <p class="section-subtitle">
-        More than just a classroom, this is where
-        ideas become possibilities and challenges
-        become opportunities to grow.
+        Explore the major branches and concepts commonly introduced
+        in first-year Engineering Chemistry.
     </p>
 
-    <div class="journey-grid">
+    <div class="topic-grid">
 
-        <div class="journey-card">
-            <div class="journey-icon">⚡</div>
-            <h3>Curiosity</h3>
-            <p>
-                Every discovery begins with a question.
-                We continue exploring ideas and learning
-                how the world works.
-            </p>
+        <div class="topic-card" onclick="selectTopic('Physical Chemistry')">
+            <div class="topic-icon">⚛️</div>
+            <h3>Physical Chemistry</h3>
+            <p>Mole concept, gas laws, thermodynamics, and chemical calculations.</p>
         </div>
 
-        <div class="journey-card">
-            <div class="journey-icon">⚙️</div>
-            <h3>Innovation</h3>
-            <p>
-                We use creativity and technical knowledge
-                to develop ideas and find solutions to
-                different challenges.
-            </p>
+        <div class="topic-card" onclick="selectTopic('Inorganic Chemistry')">
+            <div class="topic-icon">🧪</div>
+            <h3>Inorganic Chemistry</h3>
+            <p>Atomic structure, periodic properties, bonding, and elements.</p>
         </div>
 
-        <div class="journey-card">
-            <div class="journey-icon">🚀</div>
-            <h3>Growth</h3>
-            <p>
-                Every lesson, project, and challenge
-                helps us improve as students and future
-                engineering professionals.
-            </p>
+        <div class="topic-card" onclick="selectTopic('Organic Chemistry')">
+            <div class="topic-icon">🧬</div>
+            <h3>Organic Chemistry</h3>
+            <p>Hydrocarbons, functional groups, and organic compounds.</p>
         </div>
 
-        <div class="journey-card">
-            <div class="journey-icon">🤝</div>
-            <h3>Unity</h3>
-            <p>
-                We learn better when we work together.
-                Collaboration makes our collective
-                stronger.
-            </p>
+        <div class="topic-card" onclick="selectTopic('Analytical Chemistry')">
+            <div class="topic-icon">🔬</div>
+            <h3>Analytical Chemistry</h3>
+            <p>Concentration, molarity, titration, and measurements.</p>
+        </div>
+
+        <div class="topic-card" onclick="selectTopic('Electrochemistry')">
+            <div class="topic-icon">⚡</div>
+            <h3>Electrochemistry</h3>
+            <p>Oxidation, reduction, galvanic cells, and electrode potentials.</p>
+        </div>
+
+        <div class="topic-card" onclick="selectTopic('Environmental Chemistry')">
+            <div class="topic-icon">🌍</div>
+            <h3>Environmental Chemistry</h3>
+            <p>Water treatment, pollution, water hardness, and corrosion.</p>
+        </div>
+
+        <div class="topic-card" onclick="selectTopic('Materials Chemistry')">
+            <div class="topic-icon">⚙️</div>
+            <h3>Materials Chemistry</h3>
+            <p>Metals, polymers, ceramics, and engineering materials.</p>
+        </div>
+
+        <div class="topic-card" onclick="selectTopic('Nuclear Chemistry')">
+            <div class="topic-icon">☢️</div>
+            <h3>Nuclear Chemistry</h3>
+            <p>Radioactivity, nuclear reactions, and half-life calculations.</p>
         </div>
 
     </div>
+
 </section>
 
-<!-- =========================================
-     MOTIVATION SECTION
-========================================= -->
-<section id="motivation" class="motivation-section">
-    <h2 class="section-title">A MESSAGE FOR <span>YOU</span></h2>
+<!-- PRACTICE COMPILER -->
+
+<section id="compiler">
+
+    <h2 class="section-title">PRACTICE <span>COMPILER</span></h2>
 
     <p class="section-subtitle">
-        A little reminder for every ECE 1A student.
-        Open the envelope and receive a new message.
+        Select a branch, generate a question, solve it,
+        and check your answer with an explanation.
     </p>
 
-    <div class="motivation-box">
-        <h3>YOUR DAILY MOTIVATION</h3>
+    <div class="compiler-container">
 
-        <div class="envelope" id="envelope" onclick="newQuote()"></div>
-
-        <p class="quote" id="quote">
-            Click the envelope to reveal your message.
-        </p>
-
-        <button class="main-button" onclick="newQuote()">
-            OPEN MESSAGE
-        </button>
-    </div>
-</section>
-
-<!-- =========================================
-     PROFILE MODAL
-========================================= -->
-<div class="profile-modal" id="profileModal" onclick="closeOutside(event)">
-
-    <div class="profile-content">
-
-        <button class="close-modal" onclick="closeProfile()">×</button>
-
-        <h2 id="modalTitle">Member Profile</h2>
-
-        <p class="profile-description">
-            Complete your profile and let the collective
-            know more about you.
-        </p>
-
-        <div class="profile-picture" id="profilePicture">
-            <span id="profileInitials">ECE</span>
+        <div class="compiler-header">
+            <h3>ECE 1A CHEMISTRY TERMINAL</h3>
+            <span class="compiler-status">● SYSTEM READY</span>
         </div>
 
-        <label for="profileImage">PROFILE PICTURE</label>
-        <input type="file" id="profileImage" accept="image/*">
+        <label class="field-label" for="topicSelect">
+            SELECT BRANCH
+        </label>
 
-        <label for="memberName">FULL NAME</label>
-        <input type="text" id="memberName" placeholder="Enter your full name">
+        <select id="topicSelect" onchange="generateQuestion()">
+            <option value="All">All Branches</option>
+            <option value="Physical Chemistry">Physical Chemistry</option>
+            <option value="Inorganic Chemistry">Inorganic Chemistry</option>
+            <option value="Organic Chemistry">Organic Chemistry</option>
+            <option value="Analytical Chemistry">Analytical Chemistry</option>
+            <option value="Electrochemistry">Electrochemistry</option>
+            <option value="Environmental Chemistry">Environmental Chemistry</option>
+            <option value="Materials Chemistry">Materials Chemistry</option>
+            <option value="Nuclear Chemistry">Nuclear Chemistry</option>
+        </select>
 
-        <label for="memberHobby">HOBBIES AND INTERESTS</label>
-        <textarea id="memberHobby" placeholder="What do you enjoy doing?"></textarea>
+        <div class="action-buttons">
+            <button class="primary-button" onclick="generateQuestion()">
+                GENERATE PROBLEM
+            </button>
 
-        <label for="memberPersonality">PERSONALITY</label>
-        <textarea id="memberPersonality" placeholder="Describe yourself in a few words"></textarea>
+            <button class="secondary-button" onclick="generateRandom()">
+                RANDOM BRANCH
+            </button>
+        </div>
 
-        <label for="memberPictureDescription">PROFILE PICTURE DESCRIPTION</label>
-        <textarea id="memberPictureDescription" placeholder="Describe your chosen profile picture"></textarea>
+        <div class="problem-box">
 
-        <label for="memberAbout">ABOUT ME</label>
-        <textarea id="memberAbout" placeholder="Tell us something about yourself"></textarea>
+            <div class="problem-top">
+                <span class="problem-number" id="problemNumber">
+                    PROBLEM 01
+                </span>
 
-        <label for="memberGoals">ENGINEERING INTERESTS AND GOALS</label>
-        <textarea id="memberGoals" placeholder="What are your goals as an ECE student?"></textarea>
+                <span class="difficulty" id="difficulty">
+                    BEGINNER
+                </span>
+            </div>
 
-        <button class="profile-save" onclick="saveProfile()">
-            SAVE PROFILE
-        </button>
+            <h2 id="questionTitle">Welcome to the Chemistry Compiler</h2>
 
-        <p class="profile-note">
-            Your profile is saved in this browser. It will not automatically
-            appear on other people's devices.
-        </p>
+            <p class="problem-text" id="questionText">
+                Select a branch and click Generate Problem to begin.
+            </p>
+
+            <div class="formula-hint" id="formulaHint">
+                FORMULA / CONCEPT: Select a problem to display its formula.
+            </div>
+
+            <div class="answer-options" id="answerOptions"></div>
+
+            <div class="action-buttons">
+                <button class="primary-button" onclick="checkAnswer()">
+                    CHECK ANSWER
+                </button>
+
+                <button class="secondary-button" onclick="nextQuestion()">
+                    NEXT QUESTION →
+                </button>
+            </div>
+
+            <div class="result-box" id="resultBox">
+                <h3 id="resultTitle"></h3>
+                <p id="resultMessage"></p>
+
+                <div class="solution-steps" id="solutionSteps"></div>
+            </div>
+
+        </div>
 
     </div>
-</div>
 
-<!-- =========================================
-     FOOTER
-========================================= -->
+</section>
+
 <footer>
-    <p>
-        © 2026–2027 <span>ECE 1A</span> | THE ENGINEERING COLLECTIVE
-    </p>
-    <p style="margin-top: 8px;">
-        Connected by Curiosity. Driven by Innovation.
+    <p>© 2026–2027 <span>ECE 1A</span> | ENGINEERING CHEMISTRY COMPILER</p>
+    <p style="margin-top:8px;">
+        Learn. Calculate. Understand. Engineer.
     </p>
 </footer>
 
-<!-- =========================================
-     JAVASCRIPT
-========================================= -->
 <script>
 
 /* =========================================
    BACKGROUND PARTICLES
 ========================================= */
-const particlesContainer = document.getElementById("particles");
 
-for (let i = 0; i < 45; i++) {
+const particleContainer = document.getElementById("particles");
+
+for(let i = 0; i < 45; i++) {
     const particle = document.createElement("div");
 
     particle.className = "particle";
@@ -852,343 +819,729 @@ for (let i = 0; i < 45; i++) {
     particle.style.animationDuration = (7 + Math.random() * 12) + "s";
     particle.style.animationDelay = Math.random() * 10 + "s";
 
-    particlesContainer.appendChild(particle);
+    particleContainer.appendChild(particle);
 }
 
 /* =========================================
    THEME SWITCHER
 ========================================= */
+
 function toggleTheme() {
     document.body.classList.toggle("light-mode");
 }
 
 /* =========================================
-   MEMBER INFORMATION
+   QUESTION DATABASE
+   40 PRACTICE PROBLEMS
 ========================================= */
-const members = {
-    allen: {
-        name: "Allen Cris Cabucos",
-        initials: "AC"
-    },
 
-    javil: {
-        name: "Javil",
-        initials: "J"
-    },
+const questions = [
 
-    briobo: {
-        name: "Briobo",
-        initials: "B"
-    },
+/* PHYSICAL CHEMISTRY */
 
-    laguardia: {
-        name: "Laguardia",
-        initials: "L"
-    },
+{
+topic:"Physical Chemistry",
+title:"Mole Concept",
+difficulty:"BEGINNER",
+question:"How many moles are present in 36 grams of water (H₂O)? The molar mass of water is 18 g/mol.",
+hint:"Formula: n = mass / molar mass",
+options:["1 mole","2 moles","3 moles","4 moles"],
+answer:1,
+steps:"Given:\nMass = 36 g\nMolar mass = 18 g/mol\n\nFormula:\nn = mass / molar mass\n\nSubstitution:\nn = 36 / 18\n\nFinal Answer: 2 moles."
+},
 
-    flores: {
-        name: "Flores",
-        initials: "F"
-    },
+{
+topic:"Physical Chemistry",
+title:"Avogadro's Number",
+difficulty:"BEGINNER",
+question:"How many molecules are present in 2 moles of a substance?",
+hint:"Avogadro's number = 6.022 × 10²³ particles/mol",
+options:["6.022 × 10²³","1.2044 × 10²⁴","3.011 × 10²³","2.000 × 10²³"],
+answer:1,
+steps:"Given:\nn = 2 mol\n\nFormula:\nNumber of particles = n × Avogadro's number\n\nSubstitution:\n= 2 × 6.022 × 10²³\n\nFinal Answer: 1.2044 × 10²⁴ molecules."
+},
 
-    moreno: {
-        name: "Moreno",
-        initials: "M"
-    }
-};
+{
+topic:"Physical Chemistry",
+title:"Ideal Gas Law",
+difficulty:"INTERMEDIATE",
+question:"A gas occupies 24.6 L at 1 atm and 300 K. What is the approximate amount of gas in moles? Use R = 0.0821 L·atm/(mol·K).",
+hint:"PV = nRT",
+options:["0.5 mol","1.0 mol","1.5 mol","2.0 mol"],
+answer:1,
+steps:"Given:\nP = 1 atm\nV = 24.6 L\nR = 0.0821\nT = 300 K\n\nFormula:\nn = PV / RT\n\nSubstitution:\nn = (1 × 24.6) / (0.0821 × 300)\nn = 24.6 / 24.63\n\nFinal Answer: Approximately 1.0 mol."
+},
 
-let currentMember = null;
-let currentImage = null;
+{
+topic:"Physical Chemistry",
+title:"Charles's Law",
+difficulty:"BEGINNER",
+question:"A gas has a volume of 2 L at 300 K. What is its new volume at 600 K if pressure remains constant?",
+hint:"V₁/T₁ = V₂/T₂",
+options:["1 L","2 L","3 L","4 L"],
+answer:3,
+steps:"Given:\nV₁ = 2 L\nT₁ = 300 K\nT₂ = 600 K\n\nFormula:\nV₂ = V₁T₂/T₁\n\nSubstitution:\nV₂ = (2 × 600)/300\nV₂ = 1200/300\n\nFinal Answer: 4 L."
+},
 
-/* =========================================
-   OPEN PROFILE
-========================================= */
-function openProfile(memberId) {
-    currentMember = memberId;
+{
+topic:"Physical Chemistry",
+title:"Specific Heat Capacity",
+difficulty:"INTERMEDIATE",
+question:"How much heat is needed to raise the temperature of 100 g of water by 10°C? Use c = 4.18 J/(g·°C).",
+hint:"q = mcΔT",
+options:["418 J","1,000 J","4,180 J","8,360 J"],
+answer:2,
+steps:"Given:\nm = 100 g\nc = 4.18 J/(g·°C)\nΔT = 10°C\n\nFormula:\nq = mcΔT\n\nSubstitution:\nq = 100 × 4.18 × 10\n\nFinal Answer: 4,180 J."
+},
 
-    const member = members[memberId];
+/* INORGANIC CHEMISTRY */
 
-    document.getElementById("profileModal").classList.add("active");
+{
+topic:"Inorganic Chemistry",
+title:"Atomic Structure",
+difficulty:"BEGINNER",
+question:"An atom has an atomic number of 11. How many protons does it contain?",
+hint:"Atomic number = number of protons",
+options:["5","10","11","23"],
+answer:2,
+steps:"The atomic number identifies the number of protons.\n\nGiven atomic number = 11\n\nTherefore:\nNumber of protons = 11.\n\nFinal Answer: 11 protons."
+},
 
-    loadProfile(memberId);
+{
+topic:"Inorganic Chemistry",
+title:"Neutrons",
+difficulty:"BEGINNER",
+question:"An atom has a mass number of 23 and an atomic number of 11. How many neutrons does it have?",
+hint:"Neutrons = mass number − atomic number",
+options:["11","12","23","34"],
+answer:1,
+steps:"Given:\nMass number = 23\nAtomic number = 11\n\nFormula:\nNeutrons = mass number − atomic number\n\nSubstitution:\n23 − 11 = 12\n\nFinal Answer: 12 neutrons."
+},
 
-    document.getElementById("profileImage").value = "";
+{
+topic:"Inorganic Chemistry",
+title:"Chemical Bonding",
+difficulty:"BEGINNER",
+question:"What type of chemical bond is formed when electrons are transferred from one atom to another?",
+hint:"Think about electron transfer versus electron sharing.",
+options:["Covalent bond","Ionic bond","Metallic bond","Hydrogen bond"],
+answer:1,
+steps:"An ionic bond forms through the transfer of electrons.\n\nOne atom loses electrons and another gains electrons.\n\nThis produces oppositely charged ions that attract each other.\n\nFinal Answer: Ionic bond."
+},
+
+{
+topic:"Inorganic Chemistry",
+title:"Periodic Table",
+difficulty:"BEGINNER",
+question:"Elements in the same vertical group of the periodic table generally have the same number of what?",
+hint:"Look at the electrons involved in chemical bonding.",
+options:["Neutrons","Valence electrons","Mass numbers","Electron shells"],
+answer:1,
+steps:"Elements in the same main-group column generally have the same number of valence electrons.\n\nValence electrons strongly influence chemical behavior.\n\nFinal Answer: Valence electrons."
+},
+
+{
+topic:"Inorganic Chemistry",
+title:"Electron Configuration",
+difficulty:"INTERMEDIATE",
+question:"How many electrons can the first principal energy level hold at maximum?",
+hint:"Maximum electrons in a shell = 2n²",
+options:["2","8","18","32"],
+answer:0,
+steps:"Given:\nn = 1\n\nFormula:\nMaximum electrons = 2n²\n\nSubstitution:\n= 2(1)²\n= 2\n\nFinal Answer: 2 electrons."
+},
+
+/* ORGANIC CHEMISTRY */
+
+{
+topic:"Organic Chemistry",
+title:"Hydrocarbons",
+difficulty:"BEGINNER",
+question:"Which of the following is classified as an alkane?",
+hint:"Alkanes contain only single carbon-carbon bonds.",
+options:["Ethene","Ethyne","Methane","Benzene"],
+answer:2,
+steps:"Alkanes are saturated hydrocarbons containing only single bonds between carbon atoms.\n\nMethane (CH₄) is the simplest alkane.\n\nFinal Answer: Methane."
+},
+
+{
+topic:"Organic Chemistry",
+title:"Functional Groups",
+difficulty:"BEGINNER",
+question:"Which functional group characterizes alcohols?",
+hint:"Look for the oxygen-hydrogen group.",
+options:["-COOH","-OH","-CHO","-NH₂"],
+answer:1,
+steps:"Alcohols contain the hydroxyl functional group (-OH).\n\nExample: Ethanol (CH₃CH₂OH).\n\nFinal Answer: -OH."
+},
+
+{
+topic:"Organic Chemistry",
+title:"Alkenes",
+difficulty:"BEGINNER",
+question:"What type of bond is present between carbon atoms in an alkene?",
+hint:"Alkenes are unsaturated hydrocarbons.",
+options:["Only single bonds","At least one double bond","At least one triple bond","Ionic bond"],
+answer:1,
+steps:"Alkenes contain at least one carbon-carbon double bond.\n\nTheir general formula for an open-chain compound with one double bond is CₙH₂ₙ.\n\nFinal Answer: At least one double bond."
+},
+
+{
+topic:"Organic Chemistry",
+title:"Organic Compound",
+difficulty:"INTERMEDIATE",
+question:"What is the molecular formula of ethane?",
+hint:"Alkane formula: CₙH₂ₙ₊₂",
+options:["CH₄","C₂H₄","C₂H₆","C₃H₈"],
+answer:2,
+steps:"Ethane contains 2 carbon atoms.\n\nAlkane formula:\nCₙH₂ₙ₊₂\n\nSubstitute n = 2:\nC₂H₂(2)+2\n= C₂H₆\n\nFinal Answer: C₂H₆."
+},
+
+{
+topic:"Organic Chemistry",
+title:"Polymerization",
+difficulty:"INTERMEDIATE",
+question:"What is the process of joining many small monomer molecules to form a large polymer called?",
+hint:"It produces long molecular chains.",
+options:["Neutralization","Polymerization","Oxidation","Distillation"],
+answer:1,
+steps:"Polymerization is the chemical process in which small molecules called monomers join to form larger molecules called polymers.\n\nExample: Ethene can polymerize to form polyethylene.\n\nFinal Answer: Polymerization."
+},
+
+/* ANALYTICAL CHEMISTRY */
+
+{
+topic:"Analytical Chemistry",
+title:"Molarity",
+difficulty:"BEGINNER",
+question:"What is the molarity of a solution containing 2 moles of solute in 4 liters of solution?",
+hint:"M = moles of solute / liters of solution",
+options:["0.25 M","0.5 M","1 M","2 M"],
+answer:1,
+steps:"Given:\nMoles = 2 mol\nVolume = 4 L\n\nFormula:\nM = n/V\n\nSubstitution:\nM = 2/4\n\nFinal Answer: 0.5 M."
+},
+
+{
+topic:"Analytical Chemistry",
+title:"Solution Concentration",
+difficulty:"INTERMEDIATE",
+question:"How many moles of NaCl are present in 500 mL of a 2 M solution?",
+hint:"n = M × V. Convert mL to L first.",
+options:["0.5 mol","1 mol","2 mol","4 mol"],
+answer:1,
+steps:"Given:\nM = 2 mol/L\nV = 500 mL = 0.5 L\n\nFormula:\nn = MV\n\nSubstitution:\nn = 2 × 0.5\n\nFinal Answer: 1 mole."
+},
+
+{
+topic:"Analytical Chemistry",
+title:"Dilution",
+difficulty:"INTERMEDIATE",
+question:"A 2 M solution is diluted from 100 mL to a final volume of 500 mL. What is its new concentration?",
+hint:"M₁V₁ = M₂V₂",
+options:["0.2 M","0.4 M","1 M","2 M"],
+answer:1,
+steps:"Given:\nM₁ = 2 M\nV₁ = 100 mL\nV₂ = 500 mL\n\nFormula:\nM₂ = M₁V₁/V₂\n\nSubstitution:\nM₂ = (2 × 100)/500\nM₂ = 200/500\n\nFinal Answer: 0.4 M."
+},
+
+{
+topic:"Analytical Chemistry",
+title:"Mass Percentage",
+difficulty:"BEGINNER",
+question:"A solution contains 10 g of salt in 100 g of solution. What is its mass percentage?",
+hint:"Mass % = (mass of solute / mass of solution) × 100",
+options:["5%","10%","20%","50%"],
+answer:1,
+steps:"Given:\nMass of solute = 10 g\nMass of solution = 100 g\n\nFormula:\nMass % = (10/100) × 100\n\nFinal Answer: 10%."
+},
+
+{
+topic:"Analytical Chemistry",
+title:"Acid-Base Titration",
+difficulty:"INTERMEDIATE",
+question:"What is the purpose of an indicator in an acid-base titration?",
+hint:"It helps identify when the reaction reaches its endpoint.",
+options:["Increase the temperature","Identify the endpoint through a color change","Increase the solution volume","Prevent neutralization"],
+answer:1,
+steps:"An acid-base indicator changes color over a particular pH range.\n\nIt helps the experimenter identify the titration endpoint.\n\nFinal Answer: Identify the endpoint through a color change."
+},
+
+/* ELECTROCHEMISTRY */
+
+{
+topic:"Electrochemistry",
+title:"Oxidation",
+difficulty:"BEGINNER",
+question:"What happens to an atom when it undergoes oxidation?",
+hint:"Remember OIL RIG: Oxidation Is Loss, Reduction Is Gain.",
+options:["Gains electrons","Loses electrons","Gains neutrons","Loses protons"],
+answer:1,
+steps:"Oxidation is the loss of electrons.\n\nRemember:\nOIL = Oxidation Is Loss\nRIG = Reduction Is Gain\n\nFinal Answer: Loses electrons."
+},
+
+{
+topic:"Electrochemistry",
+title:"Galvanic Cell",
+difficulty:"BEGINNER",
+question:"In a galvanic cell, where does oxidation occur?",
+hint:"AnOx: Anode = Oxidation.",
+options:["Cathode","Anode","Salt bridge","Electrolyte only"],
+answer:1,
+steps:"Oxidation always occurs at the anode.\n\nReduction always occurs at the cathode.\n\nFinal Answer: Anode."
+},
+
+{
+topic:"Electrochemistry",
+title:"Cell Potential",
+difficulty:"INTERMEDIATE",
+question:"A galvanic cell has a cathode reduction potential of +0.80 V and an anode reduction potential of -0.40 V. What is the standard cell potential?",
+hint:"E°cell = E°cathode − E°anode",
+options:["0.40 V","0.80 V","1.20 V","-1.20 V"],
+answer:2,
+steps:"Given:\nE°cathode = +0.80 V\nE°anode = -0.40 V\n\nFormula:\nE°cell = E°cathode − E°anode\n\nSubstitution:\nE°cell = 0.80 − (-0.40)\nE°cell = 0.80 + 0.40\n\nFinal Answer: 1.20 V."
+},
+
+{
+topic:"Electrochemistry",
+title:"Electrolysis",
+difficulty:"BEGINNER",
+question:"What is the main purpose of electrolysis?",
+hint:"Electrical energy drives a chemical reaction.",
+options:["Convert chemical energy into sound","Use electrical energy to drive a chemical reaction","Measure temperature","Separate gases by density"],
+answer:1,
+steps:"Electrolysis uses electrical energy to drive a nonspontaneous chemical reaction.\n\nIt is used in processes such as electroplating and metal extraction.\n\nFinal Answer: Use electrical energy to drive a chemical reaction."
+},
+
+{
+topic:"Electrochemistry",
+title:"Cathode",
+difficulty:"BEGINNER",
+question:"What reaction always occurs at the cathode?",
+hint:"Remember RED CAT: Reduction at Cathode.",
+options:["Oxidation","Reduction","Combustion","Neutralization"],
+answer:1,
+steps:"Reduction is the gain of electrons.\n\nReduction always occurs at the cathode.\n\nFinal Answer: Reduction."
+},
+
+/* ENVIRONMENTAL CHEMISTRY */
+
+{
+topic:"Environmental Chemistry",
+title:"Water Hardness",
+difficulty:"BEGINNER",
+question:"Which ions are mainly responsible for water hardness?",
+hint:"Think about common dissolved alkaline earth metals.",
+options:["Na⁺ and K⁺","Ca²⁺ and Mg²⁺","H⁺ and Cl⁻","Ag⁺ and Au³⁺"],
+answer:1,
+steps:"Water hardness is mainly caused by dissolved calcium and magnesium ions.\n\nThese ions can form scale deposits in pipes and equipment.\n\nFinal Answer: Ca²⁺ and Mg²⁺."
+},
+
+{
+topic:"Environmental Chemistry",
+title:"Water Treatment",
+difficulty:"BEGINNER",
+question:"What is the primary purpose of filtration in water treatment?",
+hint:"Think about removing suspended particles.",
+options:["Add dissolved salts","Remove suspended particles","Increase water acidity","Produce carbon dioxide"],
+answer:1,
+steps:"Filtration passes water through a filter medium to remove suspended particles and some impurities.\n\nFinal Answer: Remove suspended particles."
+},
+
+{
+topic:"Environmental Chemistry",
+title:"Acid Rain",
+difficulty:"INTERMEDIATE",
+question:"Which gases are major contributors to acid rain?",
+hint:"Think about emissions from burning fossil fuels.",
+options:["Oxygen and hydrogen","Sulfur dioxide and nitrogen oxides","Helium and neon","Argon and nitrogen"],
+answer:1,
+steps:"Sulfur dioxide (SO₂) and nitrogen oxides (NOₓ) can react with atmospheric moisture and other substances to form acids.\n\nThese contribute to acid deposition.\n\nFinal Answer: Sulfur dioxide and nitrogen oxides."
+},
+
+{
+topic:"Environmental Chemistry",
+title:"pH",
+difficulty:"INTERMEDIATE",
+question:"What is the pH of a solution with a hydrogen ion concentration of 1 × 10⁻³ M?",
+hint:"pH = -log[H⁺]",
+options:["1","2","3","4"],
+answer:2,
+steps:"Given:\n[H⁺] = 1 × 10⁻³ M\n\nFormula:\npH = -log[H⁺]\n\nSubstitution:\npH = -log(10⁻³)\npH = 3\n\nFinal Answer: 3."
+},
+
+{
+topic:"Environmental Chemistry",
+title:"Corrosion",
+difficulty:"BEGINNER",
+question:"What is corrosion?",
+hint:"Think about the gradual deterioration of metals.",
+options:["The melting of metals","The deterioration of a material through chemical or electrochemical reactions","The formation of polymers","The evaporation of water"],
+answer:1,
+steps:"Corrosion is the deterioration of a material, commonly a metal, due to chemical or electrochemical reactions with its environment.\n\nRusting of iron is a common example.\n\nFinal Answer: The deterioration of a material through chemical or electrochemical reactions."
+},
+
+/* MATERIALS CHEMISTRY */
+
+{
+topic:"Materials Chemistry",
+title:"Polymers",
+difficulty:"BEGINNER",
+question:"Which of the following is a common synthetic polymer?",
+hint:"It is commonly used in plastic packaging.",
+options:["Polyethylene","Water","Sodium chloride","Copper"],
+answer:0,
+steps:"Polyethylene is a synthetic polymer made from ethene monomers.\n\nIt is commonly used in packaging and containers.\n\nFinal Answer: Polyethylene."
+},
+
+{
+topic:"Materials Chemistry",
+title:"Ceramics",
+difficulty:"BEGINNER",
+question:"Which property is commonly associated with traditional ceramics?",
+hint:"Consider their behavior under mechanical stress.",
+options:["High ductility","High hardness and brittleness","Very low melting point","High electrical conductivity"],
+answer:1,
+steps:"Many traditional ceramics are hard and brittle.\n\nThey are also often resistant to high temperatures and chemical attack.\n\nFinal Answer: High hardness and brittleness."
+},
+
+{
+topic:"Materials Chemistry",
+title:"Metallic Bonding",
+difficulty:"INTERMEDIATE",
+question:"What explains the ability of many metals to conduct electricity?",
+hint:"Consider the movement of electrons.",
+options:["Fixed protons","Mobile or delocalized electrons","Stationary neutrons","Covalent networks only"],
+answer:1,
+steps:"Metallic bonding involves metal atoms surrounded by delocalized electrons.\n\nThese electrons can move through the metal and carry electrical charge.\n\nFinal Answer: Mobile or delocalized electrons."
+},
+
+{
+topic:"Materials Chemistry",
+title:"Composite Materials",
+difficulty:"BEGINNER",
+question:"What is a composite material?",
+hint:"Think of a material formed by combining different materials.",
+options:["A pure element","A combination of two or more distinct materials","A single type of gas","A simple salt"],
+answer:1,
+steps:"A composite combines two or more distinct materials to obtain useful properties.\n\nExample: Fiberglass combines glass fibers and a polymer matrix.\n\nFinal Answer: A combination of two or more distinct materials."
+},
+
+{
+topic:"Materials Chemistry",
+title:"Thermoplastics",
+difficulty:"INTERMEDIATE",
+question:"What generally happens to a thermoplastic when heated sufficiently?",
+hint:"Think about softening and reshaping.",
+options:["It softens and can be reshaped","It always turns into metal","It becomes radioactive","It cannot change shape"],
+answer:0,
+steps:"Thermoplastics soften when heated and harden again when cooled.\n\nThis behavior allows them to be reshaped repeatedly under suitable conditions.\n\nFinal Answer: It softens and can be reshaped."
+},
+
+/* NUCLEAR CHEMISTRY */
+
+{
+topic:"Nuclear Chemistry",
+title:"Radioactivity",
+difficulty:"BEGINNER",
+question:"What is radioactivity?",
+hint:"It involves unstable atomic nuclei.",
+options:["The emission of energy or particles from unstable nuclei","The movement of ordinary electrons through wires","The melting of metals","The formation of ionic bonds"],
+answer:0,
+steps:"Radioactivity is the spontaneous transformation of unstable atomic nuclei, accompanied by the emission of particles or radiation.\n\nFinal Answer: The emission of energy or particles from unstable nuclei."
+},
+
+{
+topic:"Nuclear Chemistry",
+title:"Half-Life",
+difficulty:"INTERMEDIATE",
+question:"A radioactive substance has an initial mass of 80 g and a half-life of 5 years. How much remains after 10 years?",
+hint:"10 years represents two half-lives.",
+options:["40 g","20 g","10 g","5 g"],
+answer:1,
+steps:"Given:\nInitial mass = 80 g\nHalf-life = 5 years\nElapsed time = 10 years\n\nNumber of half-lives = 10/5 = 2\n\nAfter first half-life:\n80/2 = 40 g\n\nAfter second half-life:\n40/2 = 20 g\n\nFinal Answer: 20 g."
+},
+
+{
+topic:"Nuclear Chemistry",
+title:"Alpha Radiation",
+difficulty:"BEGINNER",
+question:"What particles make up an alpha particle?",
+hint:"It is the nucleus of a helium-4 atom.",
+options:["One electron","Two protons and two neutrons","Two electrons","One proton and one neutron"],
+answer:1,
+steps:"An alpha particle consists of two protons and two neutrons.\n\nIt has a +2 charge and is equivalent to a helium-4 nucleus.\n\nFinal Answer: Two protons and two neutrons."
+},
+
+{
+topic:"Nuclear Chemistry",
+title:"Beta Minus Decay",
+difficulty:"INTERMEDIATE",
+question:"During beta-minus decay, what happens to a neutron inside the nucleus?",
+hint:"A neutron changes into a proton while emitting particles.",
+options:["It becomes an electron only","It changes into a proton, emitting an electron and an antineutrino","It becomes a neutron pair","It disappears without products"],
+answer:1,
+steps:"In beta-minus decay:\n\nA neutron transforms into a proton.\nAn electron and an electron antineutrino are emitted.\n\nThe atomic number increases by one, while the mass number remains unchanged.\n\nFinal Answer: It changes into a proton, emitting an electron and an antineutrino."
+},
+
+{
+topic:"Nuclear Chemistry",
+title:"Nuclear Fission",
+difficulty:"BEGINNER",
+question:"What happens during nuclear fission?",
+hint:"A heavy nucleus splits into smaller nuclei.",
+options:["Small nuclei combine","A heavy nucleus splits into smaller nuclei","Electrons form chemical bonds","Atoms lose their outer shells"],
+answer:1,
+steps:"Nuclear fission is the splitting of a heavy atomic nucleus into smaller nuclei.\n\nIt can release energy and additional neutrons.\n\nFinal Answer: A heavy nucleus splits into smaller nuclei."
 }
 
-/* =========================================
-   LOAD PROFILE
-========================================= */
-function loadProfile(memberId) {
-    const member = members[memberId];
-
-    const savedData = localStorage.getItem("ece1aProfile_" + memberId);
-
-    let data = {};
-
-    if (savedData) {
-        try {
-            data = JSON.parse(savedData);
-        } catch (error) {
-            data = {};
-        }
-    }
-
-    document.getElementById("modalTitle").textContent =
-        data.name || member.name;
-
-    document.getElementById("memberName").value =
-        data.name || member.name;
-
-    document.getElementById("memberHobby").value =
-        data.hobby || "";
-
-    document.getElementById("memberPersonality").value =
-        data.personality || "";
-
-    document.getElementById("memberPictureDescription").value =
-        data.pictureDescription || "";
-
-    document.getElementById("memberAbout").value =
-        data.about || "";
-
-    document.getElementById("memberGoals").value =
-        data.goals || "";
-
-    currentImage = data.image || null;
-
-    updateProfilePicture(currentImage, data.initials || member.initials);
-}
-
-/* =========================================
-   PROFILE IMAGE PREVIEW
-========================================= */
-document.getElementById("profileImage").addEventListener("change", function(event) {
-    const file = event.target.files[0];
-
-    if (!file) return;
-
-    if (!file.type.startsWith("image/")) {
-        alert("Please select a valid image file.");
-        this.value = "";
-        return;
-    }
-
-    if (file.size > 3 * 1024 * 1024) {
-        alert("Image is too large. Please choose an image under 3MB.");
-        this.value = "";
-        return;
-    }
-
-    const reader = new FileReader();
-
-    reader.onload = function(e) {
-        currentImage = e.target.result;
-
-        const member = members[currentMember];
-
-        updateProfilePicture(currentImage, member.initials);
-    };
-
-    reader.readAsDataURL(file);
-});
-
-/* =========================================
-   UPDATE PROFILE PICTURE
-========================================= */
-function updateProfilePicture(image, initials) {
-    const picture = document.getElementById("profilePicture");
-
-    if (image) {
-        picture.innerHTML = "";
-
-        const img = document.createElement("img");
-        img.src = image;
-        img.alt = "Member profile picture";
-
-        picture.appendChild(img);
-    } else {
-        picture.innerHTML = "";
-
-        const span = document.createElement("span");
-        span.textContent = initials;
-
-        picture.appendChild(span);
-    }
-}
-
-/* =========================================
-   SAVE PROFILE
-========================================= */
-function saveProfile() {
-    if (!currentMember) return;
-
-    const member = members[currentMember];
-
-    const name =
-        document.getElementById("memberName").value.trim();
-
-    if (!name) {
-        alert("Please enter your name before saving.");
-        return;
-    }
-
-    const profileData = {
-        name: name,
-
-        hobby:
-            document.getElementById("memberHobby").value,
-
-        personality:
-            document.getElementById("memberPersonality").value,
-
-        pictureDescription:
-            document.getElementById("memberPictureDescription").value,
-
-        about:
-            document.getElementById("memberAbout").value,
-
-        goals:
-            document.getElementById("memberGoals").value,
-
-        image: currentImage,
-
-        initials: member.initials
-    };
-
-    try {
-        localStorage.setItem(
-            "ece1aProfile_" + currentMember,
-            JSON.stringify(profileData)
-        );
-    } catch (error) {
-        alert("Unable to save. The image may be too large for browser storage.");
-        return;
-    }
-
-    document.getElementById("modalTitle").textContent = name;
-
-    document.getElementById("name-" + currentMember).textContent = name;
-
-    updateMemberAvatar(currentMember, profileData);
-
-    alert("Profile saved successfully!");
-
-    closeProfile();
-}
-
-/* =========================================
-   UPDATE MEMBER CARD
-========================================= */
-function updateMemberAvatar(memberId, data) {
-    const avatar = document.getElementById("avatar-" + memberId);
-
-    if (data.image) {
-        avatar.innerHTML = "";
-
-        const img = document.createElement("img");
-        img.src = data.image;
-        img.alt = "Member profile picture";
-
-        avatar.appendChild(img);
-    } else {
-        avatar.textContent = data.initials || members[memberId].initials;
-    }
-}
-
-/* =========================================
-   LOAD ALL SAVED MEMBER PROFILES
-========================================= */
-function loadAllProfiles() {
-    Object.keys(members).forEach(function(memberId) {
-        const savedData = localStorage.getItem("ece1aProfile_" + memberId);
-
-        if (!savedData) return;
-
-        try {
-            const data = JSON.parse(savedData);
-
-            if (data.name) {
-                document.getElementById("name-" + memberId).textContent =
-                    data.name;
-            }
-
-            updateMemberAvatar(memberId, data);
-
-        } catch (error) {
-            console.error("Could not load profile:", memberId);
-        }
-    });
-}
-
-/* =========================================
-   CLOSE PROFILE
-========================================= */
-function closeProfile() {
-    document.getElementById("profileModal").classList.remove("active");
-
-    currentMember = null;
-    currentImage = null;
-}
-
-function closeOutside(event) {
-    if (event.target.id === "profileModal") {
-        closeProfile();
-    }
-}
-
-/* =========================================
-   MOTIVATIONAL QUOTES
-========================================= */
-const quotes = [
-    "Great engineers are built through patience, practice, and persistence.",
-
-    "Every complex problem is an opportunity to learn something new.",
-
-    "Your journey may be difficult, but every step brings you closer to your goals.",
-
-    "Do not be afraid of difficult equations. Every solution starts with an attempt.",
-
-    "Success is not built in one day. It is built through consistent effort.",
-
-    "Keep learning, keep creating, and keep believing in your potential.",
-
-    "The future belongs to those who are willing to build it.",
-
-    "Small progress is still progress. Keep moving forward.",
-
-    "Mistakes are part of the process. Learn from them and improve.",
-
-    "Think critically, work collaboratively, and never stop exploring."
 ];
 
-let previousQuote = -1;
+/* =========================================
+   GAME / COMPILER VARIABLES
+========================================= */
 
-function newQuote() {
-    const envelope = document.getElementById("envelope");
-    const quoteElement = document.getElementById("quote");
+let currentQuestion = null;
+let answered = false;
+let answeredQuestions = new Set();
+let score = 0;
+let attempts = 0;
+let questionNumber = 0;
 
-    let randomIndex;
+/* =========================================
+   SELECT TOPIC
+========================================= */
 
-    do {
-        randomIndex = Math.floor(Math.random() * quotes.length);
-    } while (randomIndex === previousQuote && quotes.length > 1);
-
-    previousQuote = randomIndex;
-
-    envelope.classList.add("open");
-
-    quoteElement.classList.remove("show");
-
-    setTimeout(function() {
-        quoteElement.textContent = quotes[randomIndex];
-        quoteElement.classList.add("show");
-    }, 250);
+function selectTopic(topic) {
+    document.getElementById("topicSelect").value = topic;
+    document.getElementById("compiler").scrollIntoView({
+        behavior: "smooth"
+    });
+    generateQuestion();
 }
 
 /* =========================================
-   INITIALIZE WEBSITE
+   GENERATE QUESTION
 ========================================= */
-loadAllProfiles();
+
+function generateQuestion() {
+
+    const topic = document.getElementById("topicSelect").value;
+
+    let available = questions.filter(q => {
+        return topic === "All" || q.topic === topic;
+    });
+
+    if(available.length === 0) return;
+
+    if(topic === "All") {
+        const unseen = available.filter(q => !answeredQuestions.has(q.title));
+        if(unseen.length > 0) available = unseen;
+    } else {
+        const unseen = available.filter(q => !answeredQuestions.has(q.title));
+        if(unseen.length > 0) available = unseen;
+    }
+
+    const randomIndex = Math.floor(Math.random() * available.length);
+
+    currentQuestion = available[randomIndex];
+
+    answered = false;
+    questionNumber++;
+
+    displayQuestion();
+}
+
+/* =========================================
+   RANDOM BRANCH
+========================================= */
+
+function generateRandom() {
+    document.getElementById("topicSelect").value = "All";
+    generateQuestion();
+}
+
+/* =========================================
+   DISPLAY QUESTION
+========================================= */
+
+function displayQuestion() {
+
+    if(!currentQuestion) return;
+
+    document.getElementById("problemNumber").textContent =
+        "PROBLEM " + String(questionNumber).padStart(2,"0");
+
+    document.getElementById("difficulty").textContent =
+        currentQuestion.difficulty;
+
+    document.getElementById("questionTitle").textContent =
+        currentQuestion.title;
+
+    document.getElementById("questionText").textContent =
+        currentQuestion.question;
+
+    document.getElementById("formulaHint").textContent =
+        "FORMULA / CONCEPT: " + currentQuestion.hint;
+
+    const optionsContainer = document.getElementById("answerOptions");
+
+    optionsContainer.innerHTML = "";
+
+    currentQuestion.options.forEach((option,index) => {
+
+        const label = document.createElement("label");
+        label.className = "answer-option";
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = "answer";
+        radio.value = index;
+
+        const span = document.createElement("span");
+        span.textContent =
+            String.fromCharCode(65 + index) + ". " + option;
+
+        label.appendChild(radio);
+        label.appendChild(span);
+
+        optionsContainer.appendChild(label);
+
+    });
+
+    const resultBox = document.getElementById("resultBox");
+
+    resultBox.className = "result-box";
+    resultBox.style.display = "none";
+
+    document.getElementById("resultTitle").textContent = "";
+    document.getElementById("resultMessage").textContent = "";
+    document.getElementById("solutionSteps").textContent = "";
+
+}
+
+/* =========================================
+   CHECK ANSWER
+========================================= */
+
+function checkAnswer() {
+
+    if(!currentQuestion) {
+        alert("Generate a problem first.");
+        return;
+    }
+
+    if(answered) {
+        alert("You have already answered this question. Generate another one!");
+        return;
+    }
+
+    const selected = document.querySelector('input[name="answer"]:checked');
+
+    if(!selected) {
+        alert("Please select an answer first.");
+        return;
+    }
+
+    const selectedAnswer = Number(selected.value);
+
+    const correct = selectedAnswer === currentQuestion.answer;
+
+    attempts++;
+
+    if(correct) score++;
+
+    answered = true;
+    answeredQuestions.add(currentQuestion.title);
+
+    const labels = document.querySelectorAll(".answer-option");
+
+    labels.forEach((label,index) => {
+
+        const radio = label.querySelector("input");
+
+        radio.disabled = true;
+
+        if(index === currentQuestion.answer) {
+            label.classList.add("correct");
+        }
+
+        if(index === selectedAnswer && !correct) {
+            label.classList.add("wrong");
+        }
+
+    });
+
+    const resultBox = document.getElementById("resultBox");
+
+    resultBox.style.display = "block";
+
+    if(correct) {
+        resultBox.className = "result-box correct-result";
+
+        document.getElementById("resultTitle").textContent =
+            "✓ CORRECT ANSWER!";
+
+        document.getElementById("resultMessage").textContent =
+            "Excellent work! You selected the correct answer.";
+
+    } else {
+        resultBox.className = "result-box wrong-result";
+
+        document.getElementById("resultTitle").textContent =
+            "✕ INCORRECT ANSWER";
+
+        document.getElementById("resultMessage").textContent =
+            "The correct answer is: " +
+            currentQuestion.options[currentQuestion.answer];
+    }
+
+    document.getElementById("solutionSteps").textContent =
+        "STEP-BY-STEP EXPLANATION:\n\n" + currentQuestion.steps;
+
+    updateDashboard();
+
+}
+
+/* =========================================
+   NEXT QUESTION
+========================================= */
+
+function nextQuestion() {
+    generateQuestion();
+}
+
+/* =========================================
+   DASHBOARD
+========================================= */
+
+function updateDashboard() {
+
+    const accuracy = attempts === 0
+        ? 0
+        : Math.round((score / attempts) * 100);
+
+    document.getElementById("totalAnswered").textContent =
+        attempts;
+
+    document.getElementById("correctAnswers").textContent =
+        score;
+
+    document.getElementById("accuracy").textContent =
+        accuracy + "%";
+
+    document.getElementById("remainingQuestions").textContent =
+        questions.length - answeredQuestions.size;
+
+    document.getElementById("progressFill").style.width =
+        accuracy + "%";
+
+}
+
+/* =========================================
+   INITIALIZE
+========================================= */
+
+updateDashboard();
+generateQuestion();
 
 </script>
 
